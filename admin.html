@@ -371,6 +371,10 @@
 </head>
 
 <body>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="adminSidebarOverlay" onclick="closeAdminSidebar()"></div>
+
   <div class="admin-wrapper">
 
     <!-- ── SIDEBAR ── -->
@@ -427,7 +431,12 @@
     <!-- ── MAIN ── -->
     <main class="admin-main">
       <div class="admin-topbar">
-        <div class="page-title" id="adminPageTitle">Dashboard Overview</div>
+        <div class="d-flex align-items-center gap-2">
+          <button class="mobile-sidebar-toggle" onclick="toggleAdminSidebar()" aria-label="Toggle Sidebar">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="page-title" id="adminPageTitle">Dashboard Overview</div>
+        </div>
         <div class="d-flex align-items-center gap-3">
           <input type="search" class="topbar-search" placeholder="Search teachers, students…" id="globalSearch" />
           <a href="index.html" class="btn-outline-gold btn-sm-gold"><i class="fas fa-globe me-1"></i>View Site</a>
@@ -512,6 +521,7 @@
                 <div class="admin-card-header"><span class="admin-card-title">Recent Student Inquiries</span><button
                     class="btn-outline-gold btn-sm-gold" onclick="showPage('students',null)">View All</button></div>
                 <div class="admin-card-body" style="padding:0;">
+                <div class="table-responsive">
                   <table class="table-premium w-100">
                     <thead>
                       <tr>
@@ -550,6 +560,7 @@
                       </tr>
                     </tbody>
                   </table>
+                </div>
                 </div>
               </div>
             </div>
@@ -647,6 +658,7 @@
           <div class="admin-card">
             <div class="admin-card-header"><span class="admin-card-title">Payment Verification</span></div>
             <div style="padding:0;">
+              <div class="table-responsive">
               <table class="table-premium w-100">
                 <thead>
                   <tr>
@@ -1126,6 +1138,18 @@
       document.getElementById('adminToastMsg').textContent = msg;
       t.style.display = 'block';
       setTimeout(() => t.style.display = 'none', 3200);
+    }
+
+    // Sidebar toggle (mobile)
+    function toggleAdminSidebar() {
+      const sb = document.querySelector('.admin-sidebar');
+      const ov = document.getElementById('adminSidebarOverlay');
+      sb.classList.toggle('open');
+      ov.classList.toggle('visible');
+    }
+    function closeAdminSidebar() {
+      document.querySelector('.admin-sidebar').classList.remove('open');
+      document.getElementById('adminSidebarOverlay').classList.remove('visible');
     }
 
     // Add active class to shown pages

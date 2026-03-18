@@ -10,11 +10,22 @@
 <body>
 
 <nav class="navbar-premium">
-  <div class="container d-flex align-items-center justify-content-between">
-    <a href="index.html" class="navbar-brand-premium">HOME<span>TUTOR</span></a>
-    <div class="d-flex align-items-center gap-3">
-      <a href="teacher-dashboard.html" class="nav-link-premium">Dashboard</a>
-      <a href="teacher-login.html" class="btn-outline-gold btn-sm-gold">Logout</a>
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="index.html" class="navbar-brand-premium">HOME<span>TUTOR</span></a>
+      <div class="d-none d-md-flex align-items-center gap-3">
+        <a href="teacher-dashboard.html" class="nav-link-premium">Dashboard</a>
+        <a href="teacher-login.html"     class="btn-outline-gold btn-sm-gold">Logout</a>
+      </div>
+      <button class="nav-hamburger d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#navPayment" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    <div class="collapse" id="navPayment">
+      <div class="nav-mobile-links">
+        <a href="teacher-dashboard.html" class="nav-link-premium">Dashboard</a>
+        <a href="teacher-login.html"     class="btn-outline-gold">Logout</a>
+      </div>
     </div>
   </div>
 </nav>

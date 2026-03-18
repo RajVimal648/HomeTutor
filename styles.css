@@ -482,6 +482,13 @@ section { padding: 5rem 0; }
 @media (max-width: 768px) {
   section { padding: 3.5rem 0; }
   .form-section { padding: 1.8rem; }
+
+  /* All tables inside admin/dashboard containers auto-scroll */
+  .admin-card [style*="padding:0"],
+  .admin-card > div[style*="padding:0"] {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 /* ════════════════════════════════════════════════
@@ -622,10 +629,199 @@ section { padding: 5rem 0; }
 .tag-input-area:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184,146,42,.12); }
 .tag-input-bare { border: none; background: none; color: var(--navy); font-family: var(--font-body); font-size: .9rem; outline: none; flex: 1; min-width: 80px; }
 
-/* ─── Mobile for teacher dash ────────────────── */
+/* ════════════════════════════════════════════════
+   FULL RESPONSIVE SYSTEM
+   Breakpoints: 960px (tablet), 767px (mobile), 420px (xs)
+════════════════════════════════════════════════ */
+
+/* ─── Mobile Hamburger Button ────────────────── */
+.nav-hamburger {
+  background: none;
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-sm);
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--navy); cursor: pointer;
+  font-size: .95rem;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+.nav-hamburger:hover { background: var(--gold-bg); color: var(--gold-dim); }
+
+/* ─── Mobile Nav Menu (below navbar) ─────────── */
+.nav-mobile-links {
+  display: flex; flex-direction: column; gap: .2rem;
+  padding: .8rem 0;
+  border-top: 1px solid var(--border-c);
+  margin-top: .4rem;
+}
+.nav-mobile-links .nav-link-premium {
+  padding: .65rem .3rem;
+  border-bottom: 1px solid rgba(0,0,0,.04);
+}
+.nav-mobile-links .btn-gold,
+.nav-mobile-links .btn-outline-gold {
+  text-align: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: .4rem;
+}
+
+/* ─── Sidebar Overlay ────────────────────────── */
+.sidebar-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(15,23,42,.55);
+  z-index: 99;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.sidebar-overlay.visible { display: block; }
+
+/* ─── Topbar toggle button (hidden desktop) ──── */
+.mobile-sidebar-toggle {
+  display: none !important;
+  background: none;
+  border: 1px solid var(--border-c);
+  border-radius: var(--radius-sm);
+  width: 34px; height: 34px;
+  align-items: center; justify-content: center;
+  color: var(--navy); cursor: pointer;
+  font-size: .9rem; flex-shrink: 0;
+  transition: var(--transition);
+}
+.mobile-sidebar-toggle:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ══════════════════════════════════════════════
+   TABLET  ≤ 960px
+══════════════════════════════════════════════ */
 @media (max-width: 960px) {
-  .teacher-sidebar { transform: translateX(-100%); }
+  /* Teacher sidebar */
+  .teacher-sidebar { transform: translateX(-240px); z-index: 200; }
   .teacher-sidebar.open { transform: translateX(0); }
   .teacher-main { margin-left: 0; }
+
+  /* Admin sidebar */
+  .admin-sidebar { transform: translateX(-260px) !important; transition: transform .3s ease; z-index: 200; }
+  .admin-sidebar.open { transform: translateX(0) !important; }
+  .admin-main { margin-left: 0 !important; }
+
+  /* Show topbar toggles */
+  .mobile-sidebar-toggle { display: flex !important; }
+
+  /* Topbar search */
+  .topbar-search { width: 180px; }
+
+  /* Admin topbar spacing */
+  .admin-topbar { padding: .85rem 1.4rem; }
+  .admin-content { padding: 1.4rem; }
+
+  /* Teacher topbar */
+  .teacher-topbar { padding: .85rem 1.4rem; }
+  .teacher-content { padding: 1.4rem; }
+}
+
+/* ══════════════════════════════════════════════
+   MOBILE  ≤ 767px
+══════════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* Global section padding */
+  section { padding: 3rem 0; }
+
+  /* Navbar */
+  .navbar-brand-premium { font-size: 1.2rem; }
+
+  /* Page banner */
+  .page-banner { padding: 2rem 0 1.8rem; }
+  .page-banner h1 { font-size: clamp(1.4rem, 5vw, 2rem); }
+  .page-banner p  { font-size: .82rem; }
+
+  /* Steps bar — allow horizontal scroll */
+  .steps-bar { overflow-x: auto; padding-bottom: .4rem; gap: 0; flex-wrap: nowrap; }
+  .step-label { font-size: .6rem; white-space: nowrap; }
+
+  /* Form section */
+  .form-section { padding: 1.5rem 1.2rem; }
+
+  /* Auth card */
+  .auth-card { padding: 1.8rem 1.4rem; max-width: 100%; }
+
+  /* Stat cards */
+  .stat-card { padding: 1.1rem; }
+  .stat-value { font-size: clamp(1.6rem, 5vw, 2.2rem); }
+  .stat-icon  { font-size: 1.5rem; }
+  .stat-change { font-size: .7rem; }
+
+  /* Session cards — wrap on small screens */
+  .session-card { flex-wrap: wrap; padding: 1rem; gap: .7rem; }
+  .session-actions { width: 100%; justify-content: flex-start; flex-wrap: wrap; gap: .4rem; }
+
+  /* Teacher dashboard */
+  .teacher-topbar { padding: .75rem 1rem; gap: .7rem; }
+  .teacher-topbar-title { font-size: .95rem; }
+  .teacher-content { padding: 1rem; }
+
+  /* Admin dashboard */
+  .admin-topbar { padding: .75rem 1rem; flex-wrap: wrap; gap: .6rem; }
+  .page-title  { font-size: .95rem; }
+  .topbar-search { width: 160px; font-size: .8rem; }
+  .admin-content { padding: 1rem; }
+  .admin-card-body { padding: 1rem 1.1rem; }
+
+  /* Tables — horizontal scroll */
+  .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.table-premium { min-width: 480px; }
+
+  /* Payment UPI box */
+  .upi-amount { font-size: 2.4rem; }
+  .upi-box    { padding: 1.2rem; }
+
+  /* Avatar upload */
+  .avatar-upload,
+  .avatar-upload .av-img { width: 80px; height: 80px; font-size: 2rem; }
+
+  /* Card premium padding */
+  .card-premium { padding: 1.4rem; }
+
+  /* Buttons */
+  .btn-gold, .btn-outline-gold { padding: .65rem 1.4rem; font-size: .85rem; }
+  .btn-sm-gold { padding: .4rem .9rem; font-size: .78rem; }
+
+  /* Footer */
+  .footer { padding: 3rem 0 1.5rem; }
+  .footer-brand { font-size: 1.4rem; }
+
+  /* Teacher sidebar */
+  .teacher-sidebar { width: 230px; }
+
+  /* Admin sidebar */
+  .admin-sidebar { width: 245px !important; }
+}
+
+/* ══════════════════════════════════════════════
+   EXTRA SMALL  ≤ 420px
+══════════════════════════════════════════════ */
+@media (max-width: 420px) {
+  .auth-card    { padding: 1.4rem 1.1rem; }
+  .form-section { padding: 1.2rem 1rem; }
+  .page-banner  { padding: 1.6rem 0 1.4rem; }
+  .stat-value   { font-size: 1.6rem; }
+  .stat-card    { padding: .9rem; }
+
+  /* Hide step labels on xs — just show circles */
+  .step-label { display: none; }
+
+  /* Session date box — horizontal mini */
+  .session-date-box { display: flex; gap: .4rem; align-items: center; padding: .3rem .6rem; }
+  .session-date-box .sday  { font-size: 1.2rem; }
+  .session-date-box .smonth{ font-size: .58rem; }
+
+  /* Admin/Teacher topbar */
+  .admin-topbar, .teacher-topbar { gap: .4rem; }
+  .topbar-search { width: 120px; }
+
+  /* Tables */
+  table.table-premium { min-width: 440px; }
 }
 

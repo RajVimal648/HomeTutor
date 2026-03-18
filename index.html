@@ -12,12 +12,24 @@
 
 <!-- NAVBAR -->
 <nav class="navbar-premium" id="mainNav">
-  <div class="container d-flex align-items-center justify-content-between">
-    <a href="index.html" class="navbar-brand-premium">HOME<span>TUTOR</span></a>
-    <div class="d-flex align-items-center gap-3">
-      <a href="teacher-login.html"   class="nav-link-premium">Teacher Login</a>
-      <a href="student-inquiry.html" class="btn-outline-gold btn-sm-gold"><i class="fas fa-search me-1"></i>Find Tutor</a>
-      <a href="admin.html"           class="btn-gold btn-sm-gold"><i class="fas fa-shield-alt me-1"></i>Admin</a>
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="index.html" class="navbar-brand-premium">HOME<span>TUTOR</span></a>
+      <div class="d-none d-md-flex align-items-center gap-3">
+        <a href="teacher-login.html"   class="nav-link-premium">Teacher Login</a>
+        <a href="student-inquiry.html" class="btn-outline-gold btn-sm-gold"><i class="fas fa-search me-1"></i>Find Tutor</a>
+        <a href="admin.html"           class="btn-gold btn-sm-gold"><i class="fas fa-shield-alt me-1"></i>Admin</a>
+      </div>
+      <button class="nav-hamburger d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#navIndex" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    <div class="collapse" id="navIndex">
+      <div class="nav-mobile-links">
+        <a href="teacher-login.html"   class="nav-link-premium">Teacher Login</a>
+        <a href="student-inquiry.html" class="btn-outline-gold"><i class="fas fa-search me-1"></i>Find a Tutor</a>
+        <a href="admin.html"           class="btn-gold"><i class="fas fa-shield-alt me-1"></i>Admin Panel</a>
+      </div>
     </div>
   </div>
 </nav>
