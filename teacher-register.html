@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Registration — HomeTutor</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="navbar-premium">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a href="index.html" class="navbar-brand-premium">HOME<span>TUTOR</span></a>
+    <div class="d-flex align-items-center gap-3">
+      <a href="index.html"        class="nav-link-premium">Home</a>
+      <a href="teacher-login.html" class="nav-link-premium">Login</a>
+      <a href="student-inquiry.html" class="btn-outline-gold btn-sm-gold">Find Tutor</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE BANNER -->
+<div class="page-banner">
+  <div class="container page-banner-content">
+    <div class="breadcrumb-nav"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Teacher Registration</span></div>
+    <span class="section-label">Teacher Module — Step 1 of 3</span>
+    <h1>Join as a Tutor</h1>
+    <p>Register your profile, complete payment, and start teaching.</p>
+    <!-- Progress Bar -->
+    <div class="steps-bar mt-4">
+      <div class="step-item"><div class="step-circle active">1</div><div class="step-label ms-2">Register</div></div>
+      <div class="step-connector"></div>
+      <div class="step-item"><div class="step-circle todo">2</div><div class="step-label ms-2">Profile</div></div>
+      <div class="step-connector"></div>
+      <div class="step-item"><div class="step-circle todo">3</div><div class="step-label ms-2">Payment</div></div>
+    </div>
+  </div>
+</div>
+
+<section style="padding:3.5rem 0;">
+  <div class="container">
+    <div class="row g-5 align-items-start justify-content-center">
+
+      <div class="col-lg-7">
+        <div class="form-section">
+          <h2 style="font-family:var(--font-display);font-size:1.6rem;margin-bottom:.3rem;">Create Your Account</h2>
+          <p style="font-size:.88rem;color:var(--text-muted);margin-bottom:1.8rem;">Fill in your basic details. You'll complete your profile in the next step.</p>
+
+          <form id="regForm" novalidate>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label-premium">Full Name *</label>
+                <input type="text" class="form-control-premium" placeholder="e.g. Priya Sharma" required />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-premium">Email Address *</label>
+                <input type="email" class="form-control-premium" placeholder="you@email.com" required />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-premium">Phone Number *</label>
+                <input type="tel" class="form-control-premium" placeholder="+91 98765 43210" required />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-premium">Password *</label>
+                <input type="password" class="form-control-premium" placeholder="Min. 8 characters" required />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-premium">Primary Subject(s) *</label>
+                <input type="text" class="form-control-premium" placeholder="e.g. Maths, Physics" required />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-premium">Class / Grade *</label>
+                <select class="form-select-premium" required>
+                  <option value="">Select Class Range</option>
+                  <option>Class 1–5 (Primary)</option>
+                  <option>Class 6–8 (Middle)</option>
+                  <option>Class 9–10 (Secondary)</option>
+                  <option>Class 11–12 (Senior)</option>
+                  <option>Competitive Exams</option>
+                  <option>College Level</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-premium">City / Location *</label>
+                <input type="text" class="form-control-premium" placeholder="e.g. Bandra, Mumbai" required />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-premium">Teaching Experience *</label>
+                <select class="form-select-premium" required>
+                  <option value="">Select Experience</option>
+                  <option>Less than 1 year</option>
+                  <option>1–3 years</option>
+                  <option>3–5 years</option>
+                  <option>5–10 years</option>
+                  <option>10+ years</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label-premium">Teaching Mode</label>
+                <div class="d-flex gap-3 flex-wrap mt-1">
+                  <label style="font-size:.86rem;color:var(--navy);display:flex;align-items:center;gap:.4rem;cursor:pointer;"><input type="checkbox" checked /> Home Visits</label>
+                  <label style="font-size:.86rem;color:var(--navy);display:flex;align-items:center;gap:.4rem;cursor:pointer;"><input type="checkbox" checked /> Online Sessions</label>
+                  <label style="font-size:.86rem;color:var(--navy);display:flex;align-items:center;gap:.4rem;cursor:pointer;"><input type="checkbox" /> Coaching Centre</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <label style="font-size:.82rem;color:var(--navy);display:flex;align-items:flex-start;gap:.5rem;cursor:pointer;line-height:1.5;">
+                  <input type="checkbox" required style="margin-top:.2rem;" />
+                  I agree to the <a href="#" class="text-gold ms-1">Terms &amp; Conditions</a> and confirm all information provided is accurate.
+                </label>
+              </div>
+              <div class="col-12 mt-1">
+                <button type="submit" class="btn-gold w-100" id="regBtn">
+                  <i class="fas fa-arrow-right"></i> Continue to Profile Setup
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div style="text-align:center;margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid var(--border-c);">
+            <span style="font-size:.84rem;color:var(--text-muted);">Already registered?</span>
+            <a href="teacher-login.html" class="text-gold ms-1" style="font-weight:700;font-size:.84rem;">Login here →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDE INFO -->
+      <div class="col-lg-4">
+        <div class="card-premium mb-4">
+          <h4 style="font-size:.95rem;font-weight:700;margin-bottom:1rem;color:var(--gold-dim);text-transform:uppercase;letter-spacing:.5px;">What Happens Next?</h4>
+          <div class="d-flex flex-column gap-3">
+            <div class="d-flex gap-2 align-items-start"><div style="width:24px;height:24px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;">1</div><div style="font-size:.84rem;color:var(--text-muted);">Complete this registration form with your basic info.</div></div>
+            <div class="d-flex gap-2 align-items-start"><div style="width:24px;height:24px;border-radius:50%;background:var(--navy-light);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;">2</div><div style="font-size:.84rem;color:var(--text-muted);">Build your full profile — subjects, bio, photo, availability.</div></div>
+            <div class="d-flex gap-2 align-items-start"><div style="width:24px;height:24px;border-radius:50%;background:var(--navy-light);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;">3</div><div style="font-size:.84rem;color:var(--text-muted);">Pay ₹499 registration fee via UPI. Enter transaction ID.</div></div>
+            <div class="d-flex gap-2 align-items-start"><div style="width:24px;height:24px;border-radius:50%;background:var(--navy-light);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;">4</div><div style="font-size:.84rem;color:var(--text-muted);">Admin reviews &amp; approves. Profile goes live within 24 hrs!</div></div>
+          </div>
+        </div>
+        <div style="background:var(--gold-bg);border:1px solid var(--border-gold);border-radius:var(--radius-md);padding:1.3rem;text-align:center;">
+          <div class="upi-amount">₹499</div>
+          <div style="font-size:.78rem;color:var(--text-muted);margin-top:.3rem;">One-time registration fee</div>
+          <div style="font-size:.76rem;color:var(--text-muted);margin-top:.5rem;">Covers profile listing, admin verification &amp; support. No renewal.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" style="padding:2rem 0;">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div class="footer-brand" style="font-size:1.3rem;">HOME<span>TUTOR</span></div>
+    <div style="font-size:.8rem;color:rgba(255,255,255,.35);">© 2025 HomeTutor Platform. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.getElementById('regForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  window.location.href = 'teacher-profile.html';
+});
+</script>
+</body>
+</html>

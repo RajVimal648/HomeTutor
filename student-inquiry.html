@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find a Home Tutor — HomeTutor</title>
+  <meta name="description" content="Submit your tuition inquiry. Tell us your location, class, and subject — we'll match you with a verified tutor within 24 hours." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="navbar-premium">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a href="index.html" class="navbar-brand-premium">HOME<span>TUTOR</span></a>
+    <div class="d-flex align-items-center gap-3">
+      <a href="index.html"            class="nav-link-premium">Home</a>
+      <a href="teacher-register.html" class="nav-link-premium">For Teachers</a>
+      <a href="admin.html"            class="btn-gold btn-sm-gold"><i class="fas fa-shield-alt me-1"></i>Admin</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE BANNER -->
+<div class="page-banner">
+  <div class="container page-banner-content">
+    <div class="breadcrumb-nav"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Find a Tutor</span></div>
+    <span class="section-label">Student &amp; Parent Module</span>
+    <h1>Need Home Tuition?</h1>
+    <p>Fill this simple form — we'll match you with a verified tutor within 24 hours.</p>
+  </div>
+</div>
+
+<section style="padding:4rem 0;">
+  <div class="container">
+    <div class="row g-5 align-items-start justify-content-center">
+
+      <!-- FORM -->
+      <div class="col-lg-7">
+        <div class="form-section" id="inquirySection">
+          <h2 style="font-family:var(--font-display);font-size:1.6rem;margin-bottom:.3rem;">Submit Your Inquiry</h2>
+          <p style="font-size:.88rem;color:var(--text-muted);margin-bottom:1.8rem;">No technical knowledge needed. Just fill in the basics below.</p>
+
+          <form id="inquiryForm" novalidate>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label-premium">Parent / Student Name *</label>
+                <input type="text" class="form-control-premium" placeholder="e.g. Ramesh Kapoor" required />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-premium">Phone Number *</label>
+                <input type="tel"  class="form-control-premium" placeholder="+91 99000 11122" required />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-premium">Email (optional)</label>
+                <input type="email" class="form-control-premium" placeholder="you@email.com" />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-premium">Location / Area *</label>
+                <input type="text" class="form-control-premium" placeholder="e.g. Powai, Mumbai" required />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-premium">Student's Class / Grade *</label>
+                <select class="form-select-premium" required>
+                  <option value="">Select Class</option>
+                  <option>Class 1–5 (Primary)</option>
+                  <option>Class 6–8 (Middle)</option>
+                  <option>Class 9–10 (Secondary)</option>
+                  <option>Class 11–12 (Senior Secondary)</option>
+                  <option>Competitive Exams (JEE / NEET / etc.)</option>
+                  <option>Other / College Level</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-premium">Subject Required *</label>
+                <input type="text" class="form-control-premium" placeholder="e.g. Maths, Physics, English" required />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-premium">Preferred Mode</label>
+                <select class="form-select-premium">
+                  <option value="">Select Preference</option>
+                  <option>Home Tuition (In-person)</option>
+                  <option>Online Sessions</option>
+                  <option>Either is fine</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-premium">Preferred Timing</label>
+                <select class="form-select-premium">
+                  <option value="">Select Timing</option>
+                  <option>Morning (6am–12pm)</option>
+                  <option>Afternoon (12pm–4pm)</option>
+                  <option>Evening (4pm–8pm)</option>
+                  <option>Flexible / Any time</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label-premium">Additional Notes (optional)</label>
+                <textarea class="form-control-premium" rows="3" placeholder="Any special requirements, child's learning style, preferred days..."></textarea>
+              </div>
+              <div class="col-12 mt-1">
+                <button type="submit" class="btn-gold w-100" id="inquiryBtn">
+                  <i class="fas fa-paper-plane"></i> Submit Inquiry — It's Free!
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- SUCCESS CARD -->
+        <div id="successCard" style="display:none;">
+          <div style="background:var(--surface);border:1px solid rgba(22,163,74,.2);border-radius:var(--radius-lg);padding:3rem 2.5rem;text-align:center;box-shadow:var(--shadow-md);">
+            <div style="width:72px;height:72px;background:rgba(22,163,74,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;border:2px solid rgba(22,163,74,.2);">
+              <i class="fas fa-check" style="font-size:2rem;color:var(--success);"></i>
+            </div>
+            <h3 style="font-family:var(--font-display);font-size:1.8rem;margin-bottom:.5rem;color:var(--navy);">Inquiry Received!</h3>
+            <p style="color:var(--text-muted);font-size:.92rem;margin-bottom:.5rem;">Thank you for reaching out. Our team will review your request and connect you with a matched tutor within <strong style="color:var(--gold);">24 hours</strong>.</p>
+            <p style="font-size:.82rem;color:var(--text-muted);">You'll receive a call on the phone number you provided.</p>
+            <div class="d-flex justify-content-center gap-3 mt-3 flex-wrap">
+              <a href="index.html" class="btn-outline-gold"><i class="fas fa-home"></i> Go Home</a>
+              <button onclick="resetForm()" class="btn-gold btn-sm-gold"><i class="fas fa-plus"></i> Submit Another</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDE INFO -->
+      <div class="col-lg-4">
+        <div class="card-premium mb-4">
+          <h4 style="font-size:1rem;font-weight:700;margin-bottom:1rem;">Why Choose HomeTutor?</h4>
+          <div class="d-flex flex-column gap-3">
+            <div class="d-flex gap-3">
+              <div class="icon-box" style="width:36px;height:36px;font-size:.85rem;flex-shrink:0;margin-bottom:0;"><i class="fas fa-shield-alt" style="color:var(--gold);"></i></div>
+              <div><div style="font-weight:600;font-size:.88rem;">Verified Tutors</div><div style="font-size:.78rem;color:var(--text-muted);">All teachers are vetted by our admin team before approval.</div></div>
+            </div>
+            <div class="d-flex gap-3">
+              <div class="icon-box" style="width:36px;height:36px;font-size:.85rem;flex-shrink:0;margin-bottom:0;"><i class="fas fa-clock" style="color:var(--gold);"></i></div>
+              <div><div style="font-weight:600;font-size:.88rem;">Matched in 24 Hours</div><div style="font-size:.78rem;color:var(--text-muted);">We call to confirm and match the right tutor quickly.</div></div>
+            </div>
+            <div class="d-flex gap-3">
+              <div class="icon-box" style="width:36px;height:36px;font-size:.85rem;flex-shrink:0;margin-bottom:0;"><i class="fas fa-video" style="color:var(--gold);"></i></div>
+              <div><div style="font-weight:600;font-size:.88rem;">Online or In-person</div><div style="font-size:.78rem;color:var(--text-muted);">Sessions on Zoom, Google Meet, or home visits.</div></div>
+            </div>
+            <div class="d-flex gap-3">
+              <div class="icon-box" style="width:36px;height:36px;font-size:.85rem;flex-shrink:0;margin-bottom:0;"><i class="fas fa-rupee-sign" style="color:var(--gold);"></i></div>
+              <div><div style="font-weight:600;font-size:.88rem;">Free for Students</div><div style="font-size:.78rem;color:var(--text-muted);">No charge to submit an inquiry or match request.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--gold-bg);border:1px solid var(--border-gold);border-radius:var(--radius-md);padding:1.2rem;">
+          <div style="font-size:.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold-dim);margin-bottom:.6rem;">Contact Us Directly</div>
+          <div style="font-size:.85rem;color:var(--navy);display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem;"><i class="fas fa-phone" style="color:var(--gold);width:14px;"></i>+91 99000 11122</div>
+          <div style="font-size:.85rem;color:var(--navy);display:flex;align-items:center;gap:.6rem;"><i class="fas fa-envelope" style="color:var(--gold);width:14px;"></i>admin@hometutor.in</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" style="padding:2rem 0;">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div class="footer-brand" style="font-size:1.3rem;">HOME<span>TUTOR</span></div>
+    <div style="font-size:.8rem;color:rgba(255,255,255,.35);">© 2025 HomeTutor Platform. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.getElementById('inquiryForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  document.getElementById('inquirySection').style.display = 'none';
+  document.getElementById('successCard').style.display = 'block';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+function resetForm() {
+  document.getElementById('inquiryForm').reset();
+  document.getElementById('inquirySection').style.display = 'block';
+  document.getElementById('successCard').style.display = 'none';
+}
+</script>
+</body>
+</html>

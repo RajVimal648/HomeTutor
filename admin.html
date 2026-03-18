@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — HomeTutor</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      background: var(--page-bg);
+      overflow-x: hidden;
+    }
+
+    .admin-wrapper {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .admin-sidebar {
+      width: 260px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid rgba(184, 146, 42, .15);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 100;
+      box-shadow: 2px 0 20px rgba(0, 0, 0, .06);
+    }
+
+    .sidebar-brand {
+      padding: 1.6rem 1.6rem 1.2rem;
+      border-bottom: 1px solid rgba(184, 146, 42, .15);
+    }
+
+    .sidebar-brand-text {
+      font-family: var(--font-accent);
+      font-size: 1.5rem;
+      color: var(--navy);
+      letter-spacing: 2px;
+      display: block;
+      text-decoration: none;
+    }
+
+    .sidebar-brand-text span {
+      color: var(--gold);
+    }
+
+    .sidebar-badge {
+      font-size: .62rem;
+      background: var(--gold-bg);
+      color: var(--gold-dim);
+      border: 1px solid var(--border-gold);
+      padding: .15rem .6rem;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: .4rem;
+      display: inline-block;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 1rem 0;
+      overflow-y: auto;
+    }
+
+    .nav-section-title {
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      padding: .9rem 1.6rem .3rem;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      padding: .72rem 1.6rem;
+      color: var(--text-muted);
+      font-size: .87rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .sidebar-link .nav-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(184, 146, 42, .07);
+      font-size: .85rem;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .sidebar-link:hover {
+      color: var(--navy);
+    }
+
+    .sidebar-link:hover .nav-icon {
+      background: rgba(184, 146, 42, .18);
+      color: var(--gold);
+    }
+
+    .sidebar-link.active {
+      color: var(--navy);
+      background: var(--gold-bg);
+      border-right: 3px solid var(--gold);
+    }
+
+    .sidebar-link.active .nav-icon {
+      background: rgba(184, 146, 42, .2);
+      color: var(--gold-dim);
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: .62rem;
+      font-weight: 700;
+      padding: .12rem .5rem;
+      border-radius: 50px;
+    }
+
+    .sidebar-footer {
+      padding: 1.2rem 1.6rem;
+      border-top: 1px solid rgba(184, 146, 42, .15);
+    }
+
+    .admin-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+      color: var(--navy);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Main */
+    .admin-main {
+      margin-left: 260px;
+      min-height: 100vh;
+      background: var(--page-bg);
+    }
+
+    .admin-topbar {
+      background: var(--surface);
+      border-bottom: 1px solid rgba(0, 0, 0, .08);
+      padding: .95rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .05);
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--navy);
+    }
+
+    .topbar-search {
+      background: var(--input-bg);
+      border: 1px solid rgba(0, 0, 0, .1);
+      border-radius: var(--radius-sm);
+      color: var(--navy);
+      padding: .5rem 1rem;
+      font-family: var(--font-body);
+      font-size: .85rem;
+      width: 240px;
+      transition: var(--transition);
+    }
+
+    .topbar-search:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184, 146, 42, .1);
+    }
+
+    .topbar-search::placeholder {
+      color: var(--text-muted);
+    }
+
+    .admin-content {
+      padding: 2rem;
+    }
+
+    /* Section card */
+    .admin-card {
+      background: var(--surface);
+      border: 1px solid rgba(0, 0, 0, .08);
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .admin-card-header {
+      padding: 1.1rem 1.5rem;
+      border-bottom: 1px solid rgba(0, 0, 0, .06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-alt);
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+    }
+
+    .admin-card-title {
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+    }
+
+    .admin-card-body {
+      padding: 1.3rem 1.5rem;
+    }
+
+    /* Teacher request row */
+    .teacher-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: .9rem 0;
+      border-bottom: 1px solid rgba(0, 0, 0, .05);
+    }
+
+    .teacher-row:last-child {
+      border-bottom: none;
+    }
+
+    .teacher-avatar-admin {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: .88rem;
+      flex-shrink: 0;
+    }
+
+    .teacher-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .teacher-name {
+      font-weight: 600;
+      font-size: .9rem;
+      color: var(--navy);
+    }
+
+    .teacher-meta {
+      font-size: .76rem;
+      color: var(--text-muted);
+    }
+
+    .btn-approve {
+      padding: .3rem .95rem;
+      font-size: .76rem;
+      font-weight: 700;
+      background: rgba(22, 163, 74, .12);
+      color: var(--success);
+      border: 1px solid rgba(22, 163, 74, .3);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-approve:hover {
+      background: rgba(22, 163, 74, .22);
+    }
+
+    .btn-reject {
+      padding: .3rem .95rem;
+      font-size: .76rem;
+      font-weight: 700;
+      background: rgba(220, 38, 38, .1);
+      color: var(--danger);
+      border: 1px solid rgba(220, 38, 38, .25);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-reject:hover {
+      background: rgba(220, 38, 38, .2);
+    }
+
+    .assign-select {
+      background: var(--input-bg);
+      border: 1px solid rgba(0, 0, 0, .1);
+      border-radius: var(--radius-sm);
+      color: var(--navy);
+      padding: .5rem .85rem;
+      font-size: .84rem;
+      font-family: var(--font-body);
+      cursor: pointer;
+    }
+
+    .assign-select:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .assign-select option {
+      background: var(--surface);
+      color: var(--navy);
+    }
+
+    /* Mini chart */
+    .mini-bar-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 40px;
+    }
+
+    .mini-bar {
+      flex: 1;
+      background: rgba(184, 146, 42, .18);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .mini-bar:hover {
+      background: var(--gold);
+    }
+
+    @media (max-width: 960px) {
+      .admin-sidebar {
+        transform: translateX(-100%);
+      }
+
+      .admin-main {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="admin-wrapper">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <a href="index.html" class="sidebar-brand-text">HOME<span>TUTOR</span></a>
+        <span class="sidebar-badge">Admin Control Panel</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Dashboard</div>
+        <button class="sidebar-link active" onclick="showPage('dashboard',this)">
+          <span class="nav-icon"><i class="fas fa-th-large"></i></span>Overview
+        </button>
+        <div class="nav-section-title">Management</div>
+        <button class="sidebar-link" onclick="showPage('teachers',this)">
+          <span class="nav-icon"><i class="fas fa-chalkboard-teacher"></i></span>Teacher Requests
+          <span class="nav-badge">5</span>
+        </button>
+        <button class="sidebar-link" onclick="showPage('payments',this)">
+          <span class="nav-icon"><i class="fas fa-rupee-sign"></i></span>Payment Verify
+          <span class="nav-badge" style="background:var(--warning);color:#fff;">3</span>
+        </button>
+        <button class="sidebar-link" onclick="showPage('students',this)">
+          <span class="nav-icon"><i class="fas fa-user-graduate"></i></span>Student Requests
+          <span class="nav-badge" style="background:rgba(45,130,255,.8);color:#fff;">7</span>
+        </button>
+        <button class="sidebar-link" onclick="showPage('assign',this)">
+          <span class="nav-icon"><i class="fas fa-link"></i></span>Assign Teacher
+        </button>
+        <button class="sidebar-link" onclick="showPage('sessions',this)">
+          <span class="nav-icon"><i class="fas fa-video"></i></span>All Sessions
+        </button>
+        <div class="nav-section-title">Data</div>
+        <button class="sidebar-link" onclick="showPage('allteachers',this)">
+          <span class="nav-icon"><i class="fas fa-users"></i></span>All Teachers
+        </button>
+        <button class="sidebar-link" onclick="showPage('allstudents',this)">
+          <span class="nav-icon"><i class="fas fa-users-class"></i></span>All Students
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="d-flex align-items-center gap-2">
+          <div class="admin-avatar">A</div>
+          <div>
+            <div style="font-size:.84rem;font-weight:600;color:var(--navy);">Admin</div>
+            <div style="font-size:.7rem;color:var(--text-muted);">admin@hometutor.in</div>
+          </div>
+          <a href="index.html" style="margin-left:auto;color:var(--text-muted);font-size:.85rem;" title="Logout"><i
+              class="fas fa-sign-out-alt"></i></a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div class="page-title" id="adminPageTitle">Dashboard Overview</div>
+        <div class="d-flex align-items-center gap-3">
+          <input type="search" class="topbar-search" placeholder="Search teachers, students…" id="globalSearch" />
+          <a href="index.html" class="btn-outline-gold btn-sm-gold"><i class="fas fa-globe me-1"></i>View Site</a>
+        </div>
+      </div>
+
+      <div class="admin-content">
+
+        <!-- ══ PAGE: DASHBOARD ══ -->
+        <div class="admin-page active" id="page-dashboard">
+          <div class="row g-4 mb-4">
+            <div class="col-6 col-lg-3">
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                <div class="stat-value">52</div>
+                <div class="stat-label">Total Teachers</div>
+                <div class="stat-change up"><i class="fas fa-arrow-up me-1"></i>+3 this week</div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+                <div class="stat-value">138</div>
+                <div class="stat-label">Total Students</div>
+                <div class="stat-change up"><i class="fas fa-arrow-up me-1"></i>+7 requests</div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-rupee-sign"></i></div>
+                <div class="stat-value">₹24K</div>
+                <div class="stat-label">Revenue This Month</div>
+                <div class="stat-change up"><i class="fas fa-arrow-up me-1"></i>+₹2,495 today</div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-video"></i></div>
+                <div class="stat-value">312</div>
+                <div class="stat-label">Sessions This Month</div>
+                <div class="stat-change up"><i class="fas fa-clock me-1"></i>3 today</div>
+              </div>
+            </div>
+          </div>
+          <div class="row g-4">
+            <div class="col-lg-8">
+              <div class="admin-card">
+                <div class="admin-card-header"><span class="admin-card-title">Pending Approvals</span><button
+                    class="btn-outline-gold btn-sm-gold"
+                    onclick="showPage('teachers',document.querySelector('.sidebar-link:nth-of-type(3))'))">View
+                    All</button></div>
+                <div class="admin-card-body">
+                  <div class="teacher-row">
+                    <div class="teacher-avatar-admin">R</div>
+                    <div class="teacher-info">
+                      <div class="teacher-name">Rahul Mehta</div>
+                      <div class="teacher-meta">Science · Class 8–10 · Dadar, Mumbai · 5 yrs exp.</div>
+                    </div>
+                    <div style="display:flex;gap:.4rem;flex-shrink:0;">
+                      <button class="btn-approve" onclick="approveRow(this)"><i
+                          class="fas fa-check me-1"></i>Approve</button>
+                      <button class="btn-reject" onclick="rejectRow(this)"><i
+                          class="fas fa-times me-1"></i>Reject</button>
+                    </div>
+                  </div>
+                  <div class="teacher-row">
+                    <div class="teacher-avatar-admin">A</div>
+                    <div class="teacher-info">
+                      <div class="teacher-name">Anjali Verma</div>
+                      <div class="teacher-meta">English · Class 6–12 · Thane · 3 yrs exp.</div>
+                    </div>
+                    <div style="display:flex;gap:.4rem;flex-shrink:0;">
+                      <button class="btn-approve" onclick="approveRow(this)"><i
+                          class="fas fa-check me-1"></i>Approve</button>
+                      <button class="btn-reject" onclick="rejectRow(this)"><i
+                          class="fas fa-times me-1"></i>Reject</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="admin-card">
+                <div class="admin-card-header"><span class="admin-card-title">Recent Student Inquiries</span><button
+                    class="btn-outline-gold btn-sm-gold" onclick="showPage('students',null)">View All</button></div>
+                <div class="admin-card-body" style="padding:0;">
+                  <table class="table-premium w-100">
+                    <thead>
+                      <tr>
+                        <th>Student</th>
+                        <th>Class</th>
+                        <th>Subject</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Kiran Patel</td>
+                        <td>Class 10</td>
+                        <td>Maths</td>
+                        <td>Borivali</td>
+                        <td><span class="badge-status badge-pending">Pending</span></td>
+                        <td><button class="btn-approve" onclick="showPage('assign',null)">Assign</button></td>
+                      </tr>
+                      <tr>
+                        <td>Dev Sharma</td>
+                        <td>Class 12</td>
+                        <td>Physics</td>
+                        <td>Malad</td>
+                        <td><span class="badge-status badge-pending">Pending</span></td>
+                        <td><button class="btn-approve" onclick="showPage('assign',null)">Assign</button></td>
+                      </tr>
+                      <tr>
+                        <td>Meera Joshi</td>
+                        <td>Class 8</td>
+                        <td>Science</td>
+                        <td>Goregaon</td>
+                        <td><span class="badge-status badge-active">Assigned</span></td>
+                        <td><span style="font-size:.76rem;color:var(--text-muted);">Priya S.</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="admin-card">
+                <div class="admin-card-header"><span class="admin-card-title">Sessions This Week</span></div>
+                <div class="admin-card-body">
+                  <div class="mini-bar-wrap mb-2">
+                    <div class="mini-bar" style="height:40%;"></div>
+                    <div class="mini-bar" style="height:65%;"></div>
+                    <div class="mini-bar" style="height:50%;"></div>
+                    <div class="mini-bar" style="height:80%;"></div>
+                    <div class="mini-bar" style="height:55%;"></div>
+                    <div class="mini-bar" style="height:90%;background:var(--gold);"></div>
+                    <div class="mini-bar" style="height:70%;"></div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-muted);">
+                    <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                  </div>
+                </div>
+              </div>
+              <div class="admin-card">
+                <div class="admin-card-header"><span class="admin-card-title">Payment Summary</span></div>
+                <div class="admin-card-body">
+                  <div class="d-flex flex-column gap-2">
+                    <div class="d-flex justify-content-between align-items-center py-1"
+                      style="border-bottom:1px solid rgba(0,0,0,.06);"><span
+                        style="font-size:.84rem;color:var(--text-muted);">Collected Today</span><span
+                        style="font-family:var(--font-accent);color:var(--gold);font-size:1.05rem;">₹2,495</span></div>
+                    <div class="d-flex justify-content-between align-items-center py-1"
+                      style="border-bottom:1px solid rgba(0,0,0,.06);"><span
+                        style="font-size:.84rem;color:var(--text-muted);">Pending Verify</span><span
+                        style="font-family:var(--font-accent);color:var(--warning);font-size:1.05rem;">₹1,497</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center py-1"><span
+                        style="font-size:.84rem;color:var(--text-muted);">Total This Month</span><span
+                        style="font-family:var(--font-accent);color:var(--success);font-size:1.05rem;">₹24,450</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ PAGE: TEACHERS ══ -->
+        <div class="admin-page" id="page-teachers">
+          <div class="admin-card">
+            <div class="admin-card-header"><span class="admin-card-title">Teacher Registration Requests</span><span
+                style="font-size:.8rem;color:var(--text-muted);">5 pending</span></div>
+            <div class="admin-card-body" id="teacherRequestList">
+              <div class="teacher-row" id="tr1">
+                <div class="teacher-avatar-admin">R</div>
+                <div class="teacher-info">
+                  <div class="teacher-name">Rahul Mehta</div>
+                  <div class="teacher-meta">Science · Class 8–10 · Dadar, Mumbai · 5 yrs · ₹499 paid (TXN48291)</div>
+                </div>
+                <div style="display:flex;gap:.4rem;flex-shrink:0;flex-wrap:wrap;">
+                  <button class="btn-approve" onclick="approveRow(this)"><i
+                      class="fas fa-check me-1"></i>Approve</button>
+                  <button class="btn-reject" onclick="rejectRow(this)"><i class="fas fa-times me-1"></i>Reject</button>
+                  <a href="#" style="font-size:.76rem;color:var(--gold);">View Profile</a>
+                </div>
+              </div>
+              <div class="teacher-row" id="tr2">
+                <div class="teacher-avatar-admin">A</div>
+                <div class="teacher-info">
+                  <div class="teacher-name">Anjali Verma</div>
+                  <div class="teacher-meta">English · Class 6–12 · Thane · 3 yrs · ₹499 paid (TXN39028)</div>
+                </div>
+                <div style="display:flex;gap:.4rem;flex-shrink:0;flex-wrap:wrap;">
+                  <button class="btn-approve" onclick="approveRow(this)"><i
+                      class="fas fa-check me-1"></i>Approve</button>
+                  <button class="btn-reject" onclick="rejectRow(this)"><i class="fas fa-times me-1"></i>Reject</button>
+                </div>
+              </div>
+              <div class="teacher-row" id="tr3">
+                <div class="teacher-avatar-admin">S</div>
+                <div class="teacher-info">
+                  <div class="teacher-name">Suresh Nair</div>
+                  <div class="teacher-meta">Chemistry · Class 11–12 · Vashi · 7 yrs · Payment pending</div>
+                </div>
+                <div style="display:flex;gap:.4rem;flex-shrink:0;flex-wrap:wrap;">
+                  <button class="btn-approve" onclick="approveRow(this)" disabled
+                    style="opacity:.4;cursor:not-allowed;"><i class="fas fa-check me-1"></i>Approve</button>
+                  <span class="badge-status badge-pending">Awaiting Payment</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ PAGE: PAYMENTS ══ -->
+        <div class="admin-page" id="page-payments">
+          <div class="admin-card">
+            <div class="admin-card-header"><span class="admin-card-title">Payment Verification</span></div>
+            <div style="padding:0;">
+              <table class="table-premium w-100">
+                <thead>
+                  <tr>
+                    <th>Teacher</th>
+                    <th>Amount</th>
+                    <th>TXN ID</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr id="pay1">
+                    <td>Rahul Mehta</td>
+                    <td>₹499</td>
+                    <td style="font-size:.78rem;font-family:monospace;">TXN48291037</td>
+                    <td>18 Mar</td>
+                    <td><span class="badge-status badge-pending">Pending</span></td>
+                    <td style="display:flex;gap:.3rem;"><button class="btn-approve"
+                        onclick="verifyPayment('pay1')">Verify</button><button class="btn-reject"
+                        onclick="failPayment('pay1')">Fail</button></td>
+                  </tr>
+                  <tr id="pay2">
+                    <td>Anjali Verma</td>
+                    <td>₹499</td>
+                    <td style="font-size:.78rem;font-family:monospace;">TXN39028491</td>
+                    <td>17 Mar</td>
+                    <td><span class="badge-status badge-pending">Pending</span></td>
+                    <td style="display:flex;gap:.3rem;"><button class="btn-approve"
+                        onclick="verifyPayment('pay2')">Verify</button><button class="btn-reject"
+                        onclick="failPayment('pay2')">Fail</button></td>
+                  </tr>
+                  <tr id="pay3">
+                    <td>Priya Sharma</td>
+                    <td>₹499</td>
+                    <td style="font-size:.78rem;font-family:monospace;">TXN20194830</td>
+                    <td>10 Mar</td>
+                    <td><span class="badge-status badge-active">Verified</span></td>
+                    <td><span style="font-size:.75rem;color:var(--text-muted);">Approved</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ PAGE: STUDENTS ══ -->
+        <div class="admin-page" id="page-students">
+          <div class="admin-card">
+            <div class="admin-card-header"><span class="admin-card-title">Student / Parent Inquiries</span><span
+                style="font-size:.8rem;color:var(--text-muted);">7 new requests</span></div>
+            <div style="padding:0;">
+              <table class="table-premium w-100">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Class</th>
+                    <th>Subject</th>
+                    <th>Location</th>
+                    <th>Mode</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Kiran Patel</td>
+                    <td>99000xxxxx</td>
+                    <td>Class 10</td>
+                    <td>Maths</td>
+                    <td>Borivali</td>
+                    <td>Online</td>
+                    <td><span class="badge-status badge-pending">Pending</span></td>
+                    <td><button class="btn-approve" onclick="showPage('assign',null)">Assign</button></td>
+                  </tr>
+                  <tr>
+                    <td>Dev Sharma</td>
+                    <td>90000xxxxx</td>
+                    <td>Class 12</td>
+                    <td>Physics</td>
+                    <td>Malad</td>
+                    <td>Home + Online</td>
+                    <td><span class="badge-status badge-pending">Pending</span></td>
+                    <td><button class="btn-approve" onclick="showPage('assign',null)">Assign</button></td>
+                  </tr>
+                  <tr>
+                    <td>Meera Joshi</td>
+                    <td>98xxx12345</td>
+                    <td>Class 8</td>
+                    <td>Science</td>
+                    <td>Goregaon</td>
+                    <td>Home</td>
+                    <td><span class="badge-status badge-active">Assigned</span></td>
+                    <td><span style="font-size:.76rem;color:var(--text-muted);">Priya Sharma</span></td>
+                  </tr>
+                  <tr>
+                    <td>Riya Gupta</td>
+                    <td>70000xxxxx</td>
+                    <td>Class 6</td>
+                    <td>English</td>
+                    <td>Thane</td>
+                    <td>Online</td>
+                    <td><span class="badge-status badge-pending">Pending</span></td>
+                    <td><button class="btn-approve" onclick="showPage('assign',null)">Assign</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ PAGE: ASSIGN ══ -->
+        <div class="admin-page" id="page-assign">
+          <div class="admin-card">
+            <div class="admin-card-header"><span class="admin-card-title">Assign Teacher to Student</span></div>
+            <div class="admin-card-body">
+              <p style="font-size:.86rem;color:var(--text-muted);margin-bottom:1.5rem;">Select a student inquiry and
+                assign an approved teacher based on location, subject, and availability.</p>
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label class="form-label-premium">Select Student Inquiry</label>
+                  <select class="form-select-premium" id="assignStudentSel">
+                    <option value="">Choose a student request…</option>
+                    <option>Kiran Patel — Class 10 Maths, Borivali</option>
+                    <option>Dev Sharma — Class 12 Physics, Malad</option>
+                    <option>Riya Gupta — Class 6 English, Thane</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label-premium">Assign Teacher</label>
+                  <select class="form-select-premium" id="assignTeacherSel">
+                    <option value="">Choose available teacher…</option>
+                    <option>Priya Sharma — Maths, Bandra-Borivali</option>
+                    <option>Anjali Verma — English, Thane</option>
+                    <option>Rahul Mehta — Science, Dadar-Malad</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label-premium">Admin Notes (optional)</label>
+                  <textarea class="form-control-premium" rows="2"
+                    placeholder="Any special instructions for teacher or parent…"></textarea>
+                </div>
+                <div class="col-12">
+                  <button class="btn-gold" id="assignBtn" onclick="doAssign()">
+                    <i class="fas fa-link"></i> Confirm Assignment
+                  </button>
+                </div>
+                <div id="assignSuccess" style="display:none;" class="alert-premium alert-success"><i
+                    class="fas fa-check-circle me-2"></i>Teacher successfully assigned! Both teacher and parent will be
+                  notified.</div>
+              </div>
+              <h5
+                style="font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gold-dim);margin-bottom:1rem;">
+                Current Assignments</h5>
+              <table class="table-premium w-100">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Class / Subject</th>
+                    <th>Assigned Teacher</th>
+                    <th>Mode</th>
+                    <th>Since</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Arjun Mehta</td>
+                    <td>Class 10 · Maths</td>
+                    <td>Priya Sharma</td>
+                    <td><span class="platform-badge pb-meet">Online</span></td>
+                    <td>10 Mar</td>
+                    <td><span class="badge-status badge-active">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>Sneha Patil</td>
+                    <td>Class 9 · Maths</td>
+                    <td>Priya Sharma</td>
+                    <td><span class="platform-badge pb-zoom">Online</span></td>
+                    <td>12 Mar</td>
+                    <td><span class="badge-status badge-active">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>Meera Joshi</td>
+                    <td>Class 8 · Science</td>
+                    <td>Rahul Mehta</td>
+                    <td><span class="platform-badge pb-custom">Home</span></td>
+                    <td>15 Mar</td>
+                    <td><span class="badge-status badge-active">Active</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ PAGE: SESSIONS ══ -->
+        <div class="admin-page" id="page-sessions">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <span class="admin-card-title">All Class Sessions</span>
+              <div class="d-flex gap-2">
+                <select
+                  style="font-size:.8rem;border:1px solid var(--border-c);border-radius:var(--radius-sm);padding:.3rem .7rem;background:var(--input-bg);color:var(--navy);">
+                  <option>All Platforms</option>
+                  <option>Zoom</option>
+                  <option>Google Meet</option>
+                  <option>Home Visit</option>
+                </select>
+                <select
+                  style="font-size:.8rem;border:1px solid var(--border-c);border-radius:var(--radius-sm);padding:.3rem .7rem;background:var(--input-bg);color:var(--navy);">
+                  <option>All Status</option>
+                  <option>Upcoming</option>
+                  <option>Completed</option>
+                  <option>Cancelled</option>
+                </select>
+              </div>
+            </div>
+            <div style="padding:1.2rem;">
+              <div class="session-card">
+                <div class="session-date-box">
+                  <div class="sday">19</div>
+                  <div class="smonth">Mar</div>
+                </div>
+                <div class="session-info">
+                  <div class="session-name">Arjun Mehta &nbsp;·&nbsp; <span
+                      style="font-weight:400;color:var(--text-muted);">Teacher: Priya Sharma</span></div>
+                  <div class="session-sub">Maths — Algebra &amp; Quadratic Equations</div>
+                  <div class="session-meta"><span class="session-time"><i class="fas fa-clock"></i> 6:00 PM · 1
+                      hr</span><span class="platform-badge pb-meet">Google Meet</span></div>
+                </div>
+                <div class="session-actions"><span class="badge-status badge-active">Today</span><button
+                    class="btn-reject" style="font-size:.72rem;padding:.25rem .7rem;"
+                    onclick="cancelSessionAdmin(this)">Cancel</button></div>
+              </div>
+              <div class="session-card">
+                <div class="session-date-box">
+                  <div class="sday">20</div>
+                  <div class="smonth">Mar</div>
+                </div>
+                <div class="session-info">
+                  <div class="session-name">Sneha Patil &nbsp;·&nbsp; <span
+                      style="font-weight:400;color:var(--text-muted);">Teacher: Priya Sharma</span></div>
+                  <div class="session-sub">Maths — Trigonometry Basics</div>
+                  <div class="session-meta"><span class="session-time"><i class="fas fa-clock"></i> 5:00 PM · 1
+                      hr</span><span class="platform-badge pb-zoom">Zoom</span></div>
+                </div>
+                <div class="session-actions"><span class="badge-status badge-pending">Tomorrow</span><button
+                    class="btn-reject" style="font-size:.72rem;padding:.25rem .7rem;"
+                    onclick="cancelSessionAdmin(this)">Cancel</button></div>
+              </div>
+              <div class="session-card" style="opacity:.6;">
+                <div class="session-date-box" style="background:rgba(22,163,74,.07);border-color:rgba(22,163,74,.2);">
+                  <div class="sday" style="color:var(--success);">16</div>
+                  <div class="smonth">Mar</div>
+                </div>
+                <div class="session-info">
+                  <div class="session-name">Arjun Mehta &nbsp;·&nbsp; <span
+                      style="font-weight:400;color:var(--text-muted);">Teacher: Priya Sharma</span></div>
+                  <div class="session-sub">Maths — Polynomials</div>
+                  <div class="session-meta"><span class="session-time"><i class="fas fa-clock"></i> 6:00 PM · 1
+                      hr</span><span class="platform-badge pb-meet">Google Meet</span></div>
+                </div>
+                <div class="session-actions"><span class="badge-status badge-active">Completed</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ PAGE: ALL TEACHERS ══ -->
+        <div class="admin-page" id="page-allteachers">
+          <div class="admin-card">
+            <div class="admin-card-header"><span class="admin-card-title">All Registered Teachers</span><span
+                style="font-size:.8rem;color:var(--text-muted);">52 total</span></div>
+            <div style="padding:0;">
+              <table class="table-premium w-100">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Subject</th>
+                    <th>Class</th>
+                    <th>Location</th>
+                    <th>Students</th>
+                    <th>Sessions</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Priya Sharma</td>
+                    <td>Maths</td>
+                    <td>9–12</td>
+                    <td>Bandra</td>
+                    <td>4</td>
+                    <td>18</td>
+                    <td><span class="badge-status badge-active">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>Rahul Mehta</td>
+                    <td>Science</td>
+                    <td>8–10</td>
+                    <td>Dadar</td>
+                    <td>2</td>
+                    <td>5</td>
+                    <td><span class="badge-status badge-active">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>Anjali Verma</td>
+                    <td>English</td>
+                    <td>6–12</td>
+                    <td>Thane</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td><span class="badge-status badge-pending">Pending</span></td>
+                  </tr>
+                  <tr>
+                    <td>Suresh Nair</td>
+                    <td>Chemistry</td>
+                    <td>11–12</td>
+                    <td>Vashi</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td><span class="badge-status badge-rejected">Payment Due</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ PAGE: ALL STUDENTS ══ -->
+        <div class="admin-page" id="page-allstudents">
+          <div class="admin-card">
+            <div class="admin-card-header"><span class="admin-card-title">All Students / Inquiries</span><span
+                style="font-size:.8rem;color:var(--text-muted);">138 total</span></div>
+            <div style="padding:0;">
+              <table class="table-premium w-100">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Class</th>
+                    <th>Subject</th>
+                    <th>Location</th>
+                    <th>Mode</th>
+                    <th>Teacher</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Arjun Mehta</td>
+                    <td>Class 10</td>
+                    <td>Maths</td>
+                    <td>Powai</td>
+                    <td><span class="platform-badge pb-meet">Online</span></td>
+                    <td>Priya Sharma</td>
+                    <td><span class="badge-status badge-active">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>Sneha Patil</td>
+                    <td>Class 9</td>
+                    <td>Maths</td>
+                    <td>Bandra</td>
+                    <td><span class="platform-badge pb-zoom">Online</span></td>
+                    <td>Priya Sharma</td>
+                    <td><span class="badge-status badge-active">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>Meera Joshi</td>
+                    <td>Class 8</td>
+                    <td>Science</td>
+                    <td>Goregaon</td>
+                    <td><span class="platform-badge pb-custom">Home</span></td>
+                    <td>Rahul Mehta</td>
+                    <td><span class="badge-status badge-active">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td>Kiran Patel</td>
+                    <td>Class 10</td>
+                    <td>Maths</td>
+                    <td>Borivali</td>
+                    <td>Online</td>
+                    <td>—</td>
+                    <td><span class="badge-status badge-pending">Unassigned</span></td>
+                  </tr>
+                  <tr>
+                    <td>Dev Sharma</td>
+                    <td>Class 12</td>
+                    <td>Physics</td>
+                    <td>Malad</td>
+                    <td>Home + Online</td>
+                    <td>—</td>
+                    <td><span class="badge-status badge-pending">Unassigned</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /admin-content -->
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="adminToast"
+    style="display:none;position:fixed;bottom:1.5rem;right:1.5rem;background:var(--navy);color:#fff;padding:.8rem 1.4rem;border-radius:var(--radius-md);font-size:.84rem;box-shadow:var(--shadow-md);border-left:3px solid var(--gold);z-index:9999;animation:fadeInUp .3s ease;">
+    <i class="fas fa-check-circle me-2" style="color:var(--gold);"></i><span id="adminToastMsg"></span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const pageTitles = {
+      dashboard: 'Dashboard Overview', teachers: 'Teacher Requests', payments: 'Payment Verification',
+      students: 'Student Inquiries', assign: 'Assign Teacher', sessions: 'All Sessions',
+      allteachers: 'All Teachers', allstudents: 'All Students'
+    };
+
+    function showPage(id, btn) {
+      document.querySelectorAll('.admin-page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('adminPageTitle').textContent = pageTitles[id] || 'Admin';
+    }
+
+    function approveRow(btn) {
+      const row = btn.closest('.teacher-row');
+      const name = row.querySelector('.teacher-name').textContent;
+      row.querySelector('.teacher-info').insertAdjacentHTML('afterend', '<span class="badge-status badge-active">Approved</span>');
+      btn.closest('div').remove();
+      showAdminToast(name + ' approved successfully!');
+    }
+    function rejectRow(btn) {
+      const row = btn.closest('.teacher-row');
+      const name = row.querySelector('.teacher-name').textContent;
+      row.style.opacity = '.4';
+      btn.closest('div').innerHTML = '<span class="badge-status badge-rejected">Rejected</span>';
+      showAdminToast(name + ' has been rejected.');
+    }
+
+    function verifyPayment(id) {
+      const row = document.getElementById(id);
+      const badge = row.querySelector('.badge-status');
+      badge.className = 'badge-status badge-active';
+      badge.textContent = 'Verified';
+      row.querySelector('td:last-child').innerHTML = '<span style="font-size:.76rem;color:var(--success);font-weight:600;">✓ Done</span>';
+      showAdminToast('Payment verified!');
+    }
+    function failPayment(id) {
+      const row = document.getElementById(id);
+      const badge = row.querySelector('.badge-status');
+      badge.className = 'badge-status badge-rejected';
+      badge.textContent = 'Failed';
+      row.querySelector('td:last-child').innerHTML = '<span style="font-size:.76rem;color:var(--danger);">Flagged</span>';
+      showAdminToast('Payment marked as failed.');
+    }
+
+    function doAssign() {
+      const s = document.getElementById('assignStudentSel').value;
+      const t = document.getElementById('assignTeacherSel').value;
+      if (!s || !t) { showAdminToast('Please select both student and teacher.'); return; }
+      document.getElementById('assignSuccess').style.display = 'flex';
+      showAdminToast('Assignment confirmed!');
+    }
+
+    function cancelSessionAdmin(btn) {
+      const card = btn.closest('.session-card');
+      card.style.opacity = '.5';
+      card.querySelector('.session-actions').innerHTML = '<span style="font-size:.76rem;color:var(--danger);">Cancelled</span>';
+      showAdminToast('Session cancelled by admin.');
+    }
+
+    function showAdminToast(msg) {
+      const t = document.getElementById('adminToast');
+      document.getElementById('adminToastMsg').textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 3200);
+    }
+
+    // Add active class to shown pages
+    document.querySelectorAll('.admin-page').forEach(p => p.style.display = 'none');
+    document.querySelectorAll('.admin-page').forEach(p => { p.style.display = ''; });
+  </script>
+
+  <style>
+    .admin-page {
+      display: none;
+    }
+
+    .admin-page.active {
+      display: block;
+      animation: fadeInUp .3s ease both;
+    }
+
+    .alert-premium.alert-success {
+      display: flex;
+      align-items: center;
+    }
+
+    .badge-rejected {
+      background: rgba(220, 38, 38, .1);
+      color: var(--danger);
+      border: 1px solid rgba(220, 38, 38, .2);
+    }
+  </style>
+</body>
+
+</html>

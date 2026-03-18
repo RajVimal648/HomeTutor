@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Your Profile — HomeTutor</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="navbar-premium">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a href="index.html" class="navbar-brand-premium">HOME<span>TUTOR</span></a>
+    <div class="d-flex align-items-center gap-3">
+      <a href="teacher-dashboard.html" class="nav-link-premium">Dashboard</a>
+      <a href="teacher-login.html" class="btn-outline-gold btn-sm-gold">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-banner">
+  <div class="container page-banner-content">
+    <div class="breadcrumb-nav"><a href="teacher-register.html">Register</a><i class="fas fa-chevron-right"></i><span>Build Profile</span></div>
+    <span class="section-label">Teacher Module — Step 2 of 3</span>
+    <h1>Build Your Profile</h1>
+    <p>A complete profile attracts more students and gets approved faster.</p>
+    <div class="steps-bar mt-4">
+      <div class="step-item"><div class="step-circle done"><i class="fas fa-check" style="font-size:.7rem;"></i></div><div class="step-label ms-2">Register</div></div>
+      <div class="step-connector done"></div>
+      <div class="step-item"><div class="step-circle active">2</div><div class="step-label ms-2">Profile</div></div>
+      <div class="step-connector"></div>
+      <div class="step-item"><div class="step-circle todo">3</div><div class="step-label ms-2">Payment</div></div>
+    </div>
+  </div>
+</div>
+
+<section style="padding:3.5rem 0;">
+  <div class="container">
+    <div class="row g-5 align-items-start justify-content-center">
+      <div class="col-lg-7">
+        <div class="form-section">
+          <h2 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:.3rem;">Your Teaching Profile</h2>
+          <p style="font-size:.86rem;color:var(--text-muted);margin-bottom:1.8rem;">This info will be visible to students and admin for matching.</p>
+
+          <form id="profileForm" novalidate>
+            <!-- Photo Upload -->
+            <div class="d-flex align-items-center gap-4 mb-4">
+              <div class="avatar-upload" onclick="document.getElementById('photoInput').click();">
+                <div class="av-img" id="avatarPreview"><i class="fas fa-user"></i></div>
+                <div class="av-overlay"><i class="fas fa-camera"></i></div>
+                <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="previewPhoto(this)" />
+              </div>
+              <div>
+                <div style="font-weight:600;font-size:.92rem;margin-bottom:.3rem;">Profile Photo</div>
+                <div style="font-size:.78rem;color:var(--text-muted);">Click to upload a clear photo.<br>JPG or PNG, min. 200×200px.</div>
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label-premium">Professional Bio / About You *</label>
+                <textarea class="form-control-premium" rows="3" placeholder="e.g. I am an experienced Maths teacher with 8+ years of teaching Classes 9–12. I focus on building strong concepts and exam preparation..." required></textarea>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label-premium">Subjects You Teach *</label>
+                <div class="tag-input-area" id="subjectTagArea" onclick="document.getElementById('subjectInput').focus();">
+                  <span class="tag">Maths <span class="tag-x" onclick="removeTag(this)">✕</span></span>
+                  <input class="tag-input-bare" id="subjectInput" placeholder="Type &amp; press Enter..." onkeydown="addTag(event,'subjectTagArea')" />
+                </div>
+                <div style="font-size:.74rem;color:var(--text-muted);margin-top:.3rem;">Press Enter after each subject.</div>
+              </div>
+
+              <div class="col-sm-6">
+                <label class="form-label-premium">Classes You Teach *</label>
+                <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem;" id="classCheckboxes">
+                  <label style="font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:.3rem;"><input type="checkbox" /> Class 1–5</label>
+                  <label style="font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:.3rem;"><input type="checkbox" /> Class 6–8</label>
+                  <label style="font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:.3rem;"><input type="checkbox" checked /> Class 9–10</label>
+                  <label style="font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:.3rem;"><input type="checkbox" checked /> Class 11–12</label>
+                  <label style="font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:.3rem;"><input type="checkbox" /> Competitive</label>
+                </div>
+              </div>
+
+              <div class="col-sm-6">
+                <label class="form-label-premium">Qualification / Degree *</label>
+                <input type="text" class="form-control-premium" placeholder="e.g. B.Sc. Mathematics, IIT" required />
+              </div>
+
+              <div class="col-sm-6">
+                <label class="form-label-premium">Years of Experience *</label>
+                <select class="form-select-premium" required>
+                  <option value="">Select Experience</option>
+                  <option>Less than 1 year</option>
+                  <option>1–3 years</option>
+                  <option>3–5 years</option>
+                  <option>5–10 years</option>
+                  <option selected>10+ years</option>
+                </select>
+              </div>
+
+              <div class="col-sm-6">
+                <label class="form-label-premium">Hourly Rate (₹)</label>
+                <input type="number" class="form-control-premium" placeholder="e.g. 500" min="100" />
+              </div>
+
+              <div class="col-12">
+                <label class="form-label-premium">Areas / Localities You Cover *</label>
+                <div class="tag-input-area" id="locationTagArea" onclick="document.getElementById('locationInput').focus();">
+                  <span class="tag">Bandra <span class="tag-x" onclick="removeTag(this)">✕</span></span>
+                  <span class="tag">Andheri <span class="tag-x" onclick="removeTag(this)">✕</span></span>
+                  <input class="tag-input-bare" id="locationInput" placeholder="Type area &amp; press Enter..." onkeydown="addTag(event,'locationTagArea')" />
+                </div>
+              </div>
+
+              <div class="col-sm-6">
+                <label class="form-label-premium">Preferred Teaching Mode</label>
+                <select class="form-select-premium">
+                  <option>Both Home &amp; Online</option>
+                  <option>Home Visits Only</option>
+                  <option>Online Sessions Only</option>
+                </select>
+              </div>
+
+              <div class="col-sm-6">
+                <label class="form-label-premium">Online Platform Preference</label>
+                <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.3rem;">
+                  <label style="font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:.3rem;"><input type="checkbox" checked /> Zoom</label>
+                  <label style="font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:.3rem;"><input type="checkbox" checked /> Google Meet</label>
+                  <label style="font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:.3rem;"><input type="checkbox" /> MS Teams</label>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label-premium">Available Days</label>
+                <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem;">
+                  <label style="font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:.3rem;"><input type="checkbox" checked /> Mon</label>
+                  <label style="font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:.3rem;"><input type="checkbox" checked /> Tue</label>
+                  <label style="font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:.3rem;"><input type="checkbox" checked /> Wed</label>
+                  <label style="font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:.3rem;"><input type="checkbox" checked /> Thu</label>
+                  <label style="font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:.3rem;"><input type="checkbox" checked /> Fri</label>
+                  <label style="font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:.3rem;"><input type="checkbox" /> Sat</label>
+                  <label style="font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:.3rem;"><input type="checkbox" /> Sun</label>
+                </div>
+              </div>
+
+              <div class="col-12 mt-1">
+                <button type="submit" class="btn-gold w-100">
+                  <i class="fas fa-arrow-right"></i> Save Profile &amp; Continue to Payment
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Preview Card -->
+      <div class="col-lg-4">
+        <div style="position:sticky;top:80px;">
+          <div style="font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:.8rem;">Profile Preview</div>
+          <div class="card-premium">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dim));display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#fff;flex-shrink:0;" id="previewAvatar"><i class="fas fa-user"></i></div>
+              <div>
+                <div style="font-weight:700;font-size:.95rem;">Priya Sharma</div>
+                <div style="font-size:.75rem;color:var(--text-muted);">10+ yrs · Bandra, Mumbai</div>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap gap-1 mb-2">
+              <span class="tag">Maths</span>
+              <span class="platform-badge pb-meet">Google Meet</span>
+              <span class="platform-badge pb-zoom">Zoom</span>
+            </div>
+            <div style="font-size:.78rem;color:var(--text-muted);">Class 9–12 · Home visits &amp; Online</div>
+            <div style="margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--border-c);display:flex;justify-content:space-between;">
+              <span style="font-size:.78rem;color:var(--text-muted);">Hourly Rate</span>
+              <span style="font-weight:700;color:var(--gold);font-family:var(--font-accent);font-size:1.1rem;">₹500</span>
+            </div>
+          </div>
+          <div class="alert-premium alert-warning mt-3">
+            <i class="fas fa-info-circle me-2"></i><span style="font-size:.82rem;">Profile goes live only after admin approval &amp; payment verification.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" style="padding:2rem 0;">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="footer-brand" style="font-size:1.3rem;">HOME<span>TUTOR</span></div>
+    <div style="font-size:.8rem;color:rgba(255,255,255,.35);">© 2025 HomeTutor Platform.</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.getElementById('profileForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  window.location.href = 'teacher-payment.html';
+});
+function addTag(e, areaId) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const area = document.getElementById(areaId);
+    const inp  = area.querySelector('.tag-input-bare');
+    const val  = inp.value.trim();
+    if (!val) return;
+    const tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.innerHTML = val + ' <span class="tag-x" onclick="removeTag(this)">✕</span>';
+    area.insertBefore(tag, inp);
+    inp.value = '';
+  }
+}
+function removeTag(x) { x.closest('.tag').remove(); }
+function previewPhoto(input) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const av = document.getElementById('avatarPreview');
+      av.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = e.target.result;
+      img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+      av.appendChild(img);
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+</script>
+</body>
+</html>

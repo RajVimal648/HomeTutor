@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Dashboard — HomeTutor</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div style="display:flex;min-height:100vh;">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="teacher-sidebar" id="tSidebar">
+    <div class="teacher-sb-brand">
+      <a href="index.html" class="brand">HOME<span>TUTOR</span></a>
+      <div class="sub">Teacher Panel</div>
+    </div>
+    <nav class="teacher-sb-nav">
+      <div class="t-nav-section">Main</div>
+      <button class="t-nav-link active" onclick="showDash('overview',this)" id="nav-overview">
+        <span class="t-nav-icon"><i class="fas fa-th-large"></i></span>Overview
+      </button>
+      <button class="t-nav-link" onclick="showDash('students',this)" id="nav-students">
+        <span class="t-nav-icon"><i class="fas fa-user-graduate"></i></span>My Students
+      </button>
+      <button class="t-nav-link" onclick="showDash('sessions',this)" id="nav-sessions">
+        <span class="t-nav-icon"><i class="fas fa-video"></i></span>Sessions
+        <span style="margin-left:auto;background:var(--gold);color:var(--navy);font-size:.62rem;font-weight:700;padding:.12rem .5rem;border-radius:50px;">3</span>
+      </button>
+      <div class="t-nav-section">Account</div>
+      <a href="teacher-profile.html" class="t-nav-link">
+        <span class="t-nav-icon"><i class="fas fa-user-circle"></i></span>My Profile
+      </a>
+      <a href="teacher-payment.html" class="t-nav-link">
+        <span class="t-nav-icon"><i class="fas fa-rupee-sign"></i></span>Payment
+      </a>
+      <a href="teacher-login.html" class="t-nav-link">
+        <span class="t-nav-icon"><i class="fas fa-sign-out-alt"></i></span>Logout
+      </a>
+    </nav>
+    <div class="teacher-sb-footer">
+      <div class="d-flex align-items-center gap-2">
+        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dim));display:flex;align-items:center;justify-content:center;font-size:.85rem;color:#fff;font-weight:700;flex-shrink:0;">P</div>
+        <div>
+          <div style="font-size:.82rem;font-weight:600;color:#fff;">Priya Sharma</div>
+          <div style="font-size:.68rem;color:rgba(255,255,255,.4);">Maths · Bandra</div>
+        </div>
+        <span class="badge-status badge-active ms-auto" style="font-size:.62rem;">Active</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <div class="teacher-main">
+    <div class="teacher-topbar">
+      <div class="teacher-topbar-title" id="topbarTitle">Dashboard Overview</div>
+      <div class="d-flex align-items-center gap-3">
+        <span style="font-size:.8rem;color:var(--text-muted);">Tue, 19 Mar 2026</span>
+        <button onclick="toggleMobileSidebar()" style="display:none;background:none;border:none;color:var(--navy);font-size:1.1rem;cursor:pointer;" id="sidebarToggleBtn"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+
+    <div class="teacher-content">
+
+      <!-- ── PAGE: OVERVIEW ── -->
+      <div class="dash-page active" id="page-overview">
+        <div class="row g-4 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+              <div class="stat-value">4</div>
+              <div class="stat-label">Assigned Students</div>
+              <div class="stat-change up"><i class="fas fa-arrow-up me-1"></i>+1 recently</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fas fa-video"></i></div>
+              <div class="stat-value">3</div>
+              <div class="stat-label">Sessions This Week</div>
+              <div class="stat-change up"><i class="fas fa-calendar me-1"></i>Next: Today 6pm</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+              <div class="stat-value">18</div>
+              <div class="stat-label">Sessions Completed</div>
+              <div class="stat-change up"><i class="fas fa-arrow-up me-1"></i>This month</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fas fa-star"></i></div>
+              <div class="stat-value">4.9</div>
+              <div class="stat-label">Average Rating</div>
+              <div class="stat-change up"><i class="fas fa-star me-1"></i>Excellent</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming sessions -->
+        <div class="admin-card mb-4" style="background:var(--surface);border:1px solid var(--border-c);border-radius:var(--radius-md);">
+          <div style="padding:1.1rem 1.5rem;border-bottom:1px solid var(--border-c);background:var(--surface-alt);border-radius:var(--radius-md) var(--radius-md) 0 0;display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold-dim);">Upcoming Sessions</span>
+            <button class="btn-outline-gold btn-sm-gold" onclick="showDash('sessions',document.getElementById('nav-sessions'))">View All</button>
+          </div>
+          <div style="padding:1.2rem 1.5rem;">
+            <div class="session-card">
+              <div class="session-date-box"><div class="sday">19</div><div class="smonth">Mar</div></div>
+              <div class="session-info">
+                <div class="session-name">Arjun Mehta</div>
+                <div class="session-sub">Class 10 · Algebra &amp; Quadratic Equations</div>
+                <div class="session-meta">
+                  <span class="session-time"><i class="fas fa-clock"></i> 6:00 PM – 7:00 PM</span>
+                  <span class="platform-badge pb-meet">Google Meet</span>
+                </div>
+              </div>
+              <div class="session-actions">
+                <span class="badge-status badge-active">Today</span>
+                <a href="#" class="btn-gold btn-sm-gold"><i class="fas fa-video"></i> Join</a>
+              </div>
+            </div>
+            <div class="session-card">
+              <div class="session-date-box"><div class="sday">20</div><div class="smonth">Mar</div></div>
+              <div class="session-info">
+                <div class="session-name">Sneha Patil</div>
+                <div class="session-sub">Class 9 · Trigonometry Basics</div>
+                <div class="session-meta">
+                  <span class="session-time"><i class="fas fa-clock"></i> 5:00 PM – 6:00 PM</span>
+                  <span class="platform-badge pb-zoom">Zoom</span>
+                </div>
+              </div>
+              <div class="session-actions">
+                <span class="badge-status badge-pending">Tomorrow</span>
+                <button class="btn-outline-gold btn-sm-gold"><i class="fas fa-copy"></i> Link</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent students -->
+        <div style="background:var(--surface);border:1px solid var(--border-c);border-radius:var(--radius-md);">
+          <div style="padding:1.1rem 1.5rem;border-bottom:1px solid var(--border-c);background:var(--surface-alt);border-radius:var(--radius-md) var(--radius-md) 0 0;">
+            <span style="font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold-dim);">Assigned Students</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table-premium">
+              <thead><tr><th>Name</th><th>Class</th><th>Subject</th><th>Mode</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Arjun Mehta</td><td>Class 10</td><td>Maths</td><td><span class="platform-badge pb-meet">Online</span></td><td><span class="badge-status badge-active">Active</span></td></tr>
+                <tr><td>Sneha Patil</td><td>Class 9</td><td>Maths</td><td><span class="platform-badge pb-zoom">Online</span></td><td><span class="badge-status badge-active">Active</span></td></tr>
+                <tr><td>Rohan Gupta</td><td>Class 11</td><td>Maths</td><td><span class="platform-badge pb-custom">Home</span></td><td><span class="badge-status badge-active">Active</span></td></tr>
+                <tr><td>Anya Singh</td><td>Class 8</td><td>Maths</td><td><span class="platform-badge pb-meet">Online</span></td><td><span class="badge-status badge-pending">Pending</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PAGE: STUDENTS ── -->
+      <div class="dash-page" id="page-students">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 style="font-family:var(--font-display);font-size:1.5rem;color:var(--navy);margin:0;">My Students</h2>
+          <span class="badge-status badge-active">4 Active</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="card-premium">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="d-flex align-items-center gap-3">
+                  <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dim));display:flex;align-items:center;justify-content:center;font-size:.9rem;color:#fff;font-weight:700;">A</div>
+                  <div><div style="font-weight:700;font-size:.95rem;">Arjun Mehta</div><div style="font-size:.76rem;color:var(--text-muted);">Class 10 · Maths</div></div>
+                </div>
+                <span class="badge-status badge-active">Active</span>
+              </div>
+              <div style="font-size:.8rem;color:var(--text-muted);margin:.5rem 0;">Location: Powai · Mode: Google Meet</div>
+              <div class="d-flex gap-2 mt-2">
+                <button class="btn-gold btn-sm-gold" onclick="showDash('sessions',document.getElementById('nav-sessions'))"><i class="fas fa-video"></i> Schedule Session</button>
+                <button class="btn-outline-gold btn-sm-gold"><i class="fas fa-phone"></i> Contact</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card-premium">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="d-flex align-items-center gap-3">
+                  <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#6264a7,#8084c4);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:#fff;font-weight:700;">S</div>
+                  <div><div style="font-weight:700;font-size:.95rem;">Sneha Patil</div><div style="font-size:.76rem;color:var(--text-muted);">Class 9 · Maths</div></div>
+                </div>
+                <span class="badge-status badge-active">Active</span>
+              </div>
+              <div style="font-size:.8rem;color:var(--text-muted);margin:.5rem 0;">Location: Bandra · Mode: Zoom</div>
+              <div class="d-flex gap-2 mt-2">
+                <button class="btn-gold btn-sm-gold" onclick="showDash('sessions',document.getElementById('nav-sessions'))"><i class="fas fa-video"></i> Schedule Session</button>
+                <button class="btn-outline-gold btn-sm-gold"><i class="fas fa-phone"></i> Contact</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card-premium">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="d-flex align-items-center gap-3">
+                  <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#34a853,#2d9142);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:#fff;font-weight:700;">R</div>
+                  <div><div style="font-weight:700;font-size:.95rem;">Rohan Gupta</div><div style="font-size:.76rem;color:var(--text-muted);">Class 11 · Maths</div></div>
+                </div>
+                <span class="badge-status badge-active">Active</span>
+              </div>
+              <div style="font-size:.8rem;color:var(--text-muted);margin:.5rem 0;">Location: Andheri · Mode: Home Visit</div>
+              <div class="d-flex gap-2 mt-2">
+                <button class="btn-gold btn-sm-gold" onclick="showDash('sessions',document.getElementById('nav-sessions'))"><i class="fas fa-video"></i> Schedule Session</button>
+                <button class="btn-outline-gold btn-sm-gold"><i class="fas fa-phone"></i> Contact</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card-premium" style="opacity:.7;">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="d-flex align-items-center gap-3">
+                  <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#d97706,#b45309);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:#fff;font-weight:700;">A</div>
+                  <div><div style="font-weight:700;font-size:.95rem;">Anya Singh</div><div style="font-size:.76rem;color:var(--text-muted);">Class 8 · Maths</div></div>
+                </div>
+                <span class="badge-status badge-pending">Pending</span>
+              </div>
+              <div style="font-size:.8rem;color:var(--text-muted);margin:.5rem 0;">Awaiting admin confirmation for assignment.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PAGE: SESSIONS ── -->
+      <div class="dash-page" id="page-sessions">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 style="font-family:var(--font-display);font-size:1.5rem;color:var(--navy);margin:0;">Online Class Sessions</h2>
+          <button class="btn-gold" onclick="toggleScheduleForm()" id="scheduleToggleBtn">
+            <i class="fas fa-plus" id="scheduleIcon"></i> <span id="scheduleLabel">Schedule New Session</span>
+          </button>
+        </div>
+
+        <!-- SCHEDULE FORM -->
+        <div class="schedule-toggle" id="scheduleFormBox"
+             style="background:var(--surface);border:1px solid var(--border-gold);border-radius:var(--radius-md);padding:1.8rem;margin-bottom:1.8rem;">
+          <h4 style="font-size:1.1rem;font-family:var(--font-display);margin-bottom:1.2rem;color:var(--navy);">
+            <i class="fas fa-calendar-plus me-2" style="color:var(--gold);"></i>Schedule a New Session
+          </h4>
+          <form id="scheduleForm" novalidate>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label-premium">Select Student *</label>
+                <select class="form-select-premium" id="sessionStudent" required>
+                  <option value="">— Choose Student —</option>
+                  <option value="arjun">Arjun Mehta · Class 10 · Maths</option>
+                  <option value="sneha">Sneha Patil · Class 9 · Maths</option>
+                  <option value="rohan">Rohan Gupta · Class 11 · Maths</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-premium">Session Topic</label>
+                <input type="text" class="form-control-premium" id="sessionTopic" placeholder="e.g. Quadratic Equations" />
+              </div>
+              <div class="col-sm-4">
+                <label class="form-label-premium">Date *</label>
+                <input type="date" class="form-control-premium" id="sessionDate" required />
+              </div>
+              <div class="col-sm-4">
+                <label class="form-label-premium">Start Time *</label>
+                <input type="time" class="form-control-premium" id="sessionTime" required />
+              </div>
+              <div class="col-sm-4">
+                <label class="form-label-premium">Duration</label>
+                <select class="form-select-premium" id="sessionDuration">
+                  <option>30 minutes</option>
+                  <option selected>1 hour</option>
+                  <option>1.5 hours</option>
+                  <option>2 hours</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-premium">Platform *</label>
+                <select class="form-select-premium" id="sessionPlatform" required>
+                  <option value="">Select Platform</option>
+                  <option value="zoom">Zoom</option>
+                  <option value="meet">Google Meet</option>
+                  <option value="teams">Microsoft Teams</option>
+                  <option value="custom">Other / Custom Link</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-premium">Meeting Link *</label>
+                <input type="url" class="form-control-premium" id="sessionLink" placeholder="https://meet.google.com/xxx-xxxx-xxx" required />
+              </div>
+              <div class="col-12">
+                <label class="form-label-premium">Session Notes (optional)</label>
+                <textarea class="form-control-premium" rows="2" id="sessionNotes" placeholder="Topics to cover, homework, preparation instructions..."></textarea>
+              </div>
+              <div class="col-12 d-flex gap-3">
+                <button type="submit" class="btn-gold"><i class="fas fa-paper-plane"></i> Schedule Session</button>
+                <button type="button" class="btn-outline-gold" onclick="toggleScheduleForm()"><i class="fas fa-times"></i> Cancel</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- FILTER TABS -->
+        <div class="dash-tabs" id="sessionFilter" style="margin-bottom:1rem;">
+          <button class="dash-tab-btn active" onclick="filterSessions('all',this)">All Sessions</button>
+          <button class="dash-tab-btn" onclick="filterSessions('upcoming',this)">Upcoming</button>
+          <button class="dash-tab-btn" onclick="filterSessions('completed',this)">Completed</button>
+          <button class="dash-tab-btn" onclick="filterSessions('cancelled',this)">Cancelled</button>
+        </div>
+
+        <!-- SESSION LIST -->
+        <div id="sessionList">
+          <!-- Session 1 -->
+          <div class="session-card" data-status="upcoming">
+            <div class="session-date-box"><div class="sday">19</div><div class="smonth">Mar</div></div>
+            <div class="session-info">
+              <div class="session-name">Arjun Mehta <span class="badge-status badge-active ms-2" style="font-size:.65rem;">Today</span></div>
+              <div class="session-sub">Algebra — Quadratic Equations &amp; Graphs</div>
+              <div class="session-meta">
+                <span class="session-time"><i class="fas fa-clock"></i> 6:00 PM – 7:00 PM</span>
+                <span class="platform-badge pb-meet">Google Meet</span>
+              </div>
+            </div>
+            <div class="session-actions">
+              <a href="#" class="btn-gold btn-sm-gold"><i class="fas fa-video"></i> Join</a>
+              <button class="btn-reject" onclick="cancelSession(this)" style="font-size:.75rem;padding:.3rem .8rem;">Cancel</button>
+            </div>
+          </div>
+          <!-- Session 2 -->
+          <div class="session-card" data-status="upcoming">
+            <div class="session-date-box"><div class="sday">20</div><div class="smonth">Mar</div></div>
+            <div class="session-info">
+              <div class="session-name">Sneha Patil</div>
+              <div class="session-sub">Trigonometry — Sin, Cos, Tan fundamentals</div>
+              <div class="session-meta">
+                <span class="session-time"><i class="fas fa-clock"></i> 5:00 PM – 6:00 PM</span>
+                <span class="platform-badge pb-zoom">Zoom</span>
+              </div>
+            </div>
+            <div class="session-actions">
+              <button class="btn-outline-gold btn-sm-gold" onclick="copyLink(this)"><i class="fas fa-copy"></i> Copy Link</button>
+              <button class="btn-reject" onclick="cancelSession(this)" style="font-size:.75rem;padding:.3rem .8rem;">Cancel</button>
+            </div>
+          </div>
+          <!-- Session 3 -->
+          <div class="session-card" data-status="upcoming">
+            <div class="session-date-box"><div class="sday">22</div><div class="smonth">Mar</div></div>
+            <div class="session-info">
+              <div class="session-name">Rohan Gupta</div>
+              <div class="session-sub">Calculus — Limits &amp; Derivatives (Revision)</div>
+              <div class="session-meta">
+                <span class="session-time"><i class="fas fa-clock"></i> 4:30 PM – 6:00 PM</span>
+                <span class="platform-badge pb-custom">Home Visit</span>
+              </div>
+            </div>
+            <div class="session-actions">
+              <button class="btn-outline-gold btn-sm-gold"><i class="fas fa-map-marker-alt"></i> Address</button>
+              <button class="btn-reject" onclick="cancelSession(this)" style="font-size:.75rem;padding:.3rem .8rem;">Cancel</button>
+            </div>
+          </div>
+          <!-- Completed -->
+          <div class="session-card" data-status="completed" style="opacity:.65;">
+            <div class="session-date-box" style="background:rgba(22,163,74,.07);border-color:rgba(22,163,74,.2);"><div class="sday" style="color:var(--success);">16</div><div class="smonth">Mar</div></div>
+            <div class="session-info">
+              <div class="session-name">Arjun Mehta <span class="badge-status badge-active ms-2" style="font-size:.65rem;">Done</span></div>
+              <div class="session-sub">Polynomials — Zeroes &amp; Factor Theorem</div>
+              <div class="session-meta">
+                <span class="session-time"><i class="fas fa-clock"></i> 6:00 PM – 7:00 PM</span>
+                <span class="platform-badge pb-meet">Google Meet</span>
+              </div>
+            </div>
+            <div class="session-actions">
+              <button class="btn-approve" style="font-size:.75rem;padding:.3rem .8rem;cursor:default;">Completed</button>
+            </div>
+          </div>
+          <!-- Cancelled -->
+          <div class="session-card" data-status="cancelled" style="opacity:.55;">
+            <div class="session-date-box" style="background:rgba(220,38,38,.06);border-color:rgba(220,38,38,.2);"><div class="sday" style="color:var(--danger);">14</div><div class="smonth">Mar</div></div>
+            <div class="session-info">
+              <div class="session-name">Sneha Patil <span class="badge-status badge-rejected ms-2" style="font-size:.65rem;">Cancelled</span></div>
+              <div class="session-sub">Statistics — Mean, Median &amp; Mode</div>
+              <div class="session-meta">
+                <span class="session-time"><i class="fas fa-clock"></i> 5:00 PM – 6:00 PM</span>
+                <span class="platform-badge pb-zoom">Zoom</span>
+              </div>
+            </div>
+            <div class="session-actions">
+              <span style="font-size:.78rem;color:var(--text-muted);">Student unavailable</span>
+            </div>
+          </div>
+        </div>
+        <div id="noSessionsMsg" style="display:none;text-align:center;padding:3rem;color:var(--text-muted);">
+          <i class="fas fa-calendar-times" style="font-size:2.5rem;opacity:.3;margin-bottom:1rem;display:block;"></i>
+          No sessions found for this filter.
+        </div>
+      </div>
+
+    </div><!-- /teacher-content -->
+  </div><!-- /teacher-main -->
+</div>
+
+<!-- Action result toast -->
+<div id="toast" style="display:none;position:fixed;bottom:1.5rem;right:1.5rem;background:var(--navy);color:#fff;padding:.8rem 1.4rem;border-radius:var(--radius-md);font-size:.84rem;box-shadow:var(--shadow-md);border-left:3px solid var(--gold);z-index:9999;animation:fadeInUp .3s ease;">
+  <i class="fas fa-check-circle me-2" style="color:var(--gold);"></i><span id="toastMsg"></span>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const pageNames = { overview:'Dashboard Overview', students:'My Students', sessions:'Online Class Sessions' };
+
+function showDash(id, btn) {
+  document.querySelectorAll('.dash-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.t-nav-link').forEach(l => l.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.getElementById('topbarTitle').textContent = pageNames[id] || 'Dashboard';
+}
+
+// Schedule form toggle
+let scheduleOpen = false;
+function toggleScheduleForm() {
+  scheduleOpen = !scheduleOpen;
+  const box  = document.getElementById('scheduleFormBox');
+  const icon = document.getElementById('scheduleIcon');
+  const lbl  = document.getElementById('scheduleLabel');
+  if (scheduleOpen) {
+    box.classList.add('schedule-toggle', 'open');
+    icon.className = 'fas fa-times';
+    lbl.textContent = 'Cancel';
+  } else {
+    box.classList.remove('open');
+    setTimeout(() => box.classList.remove('schedule-toggle'), 300);
+    icon.className = 'fas fa-plus';
+    lbl.textContent = 'Schedule New Session';
+  }
+}
+
+// Add new session to list
+document.getElementById('scheduleForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const student = document.getElementById('sessionStudent');
+  const date    = document.getElementById('sessionDate').value;
+  const time    = document.getElementById('sessionTime').value;
+  const dur     = document.getElementById('sessionDuration').value;
+  const plat    = document.getElementById('sessionPlatform').value;
+  const topic   = document.getElementById('sessionTopic').value || 'General Session';
+
+  if (!student.value || !date || !time || !plat) { showToast('Please fill all required fields.'); return; }
+
+  const d = new Date(date);
+  const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const [h, m] = time.split(':');
+  const hour = parseInt(h);
+  const ampm = hour >= 12 ? 'PM' : 'AM';
+  const h12 = hour > 12 ? hour - 12 : (hour === 0 ? 12 : hour);
+  const timeStr = `${h12}:${m} ${ampm}`;
+
+  const platBadgeClass = { zoom:'pb-zoom', meet:'pb-meet', teams:'pb-teams', custom:'pb-custom' }[plat] || 'pb-custom';
+  const platLabel = { zoom:'Zoom', meet:'Google Meet', teams:'MS Teams', custom:'Custom' }[plat];
+  const studentName = student.options[student.selectedIndex].text.split('·')[0].trim();
+
+  const card = document.createElement('div');
+  card.className = 'session-card';
+  card.dataset.status = 'upcoming';
+  card.innerHTML = `
+    <div class="session-date-box"><div class="sday">${String(d.getDate()).padStart(2,'0')}</div><div class="smonth">${d.toLocaleString('default',{month:'short'})}</div></div>
+    <div class="session-info">
+      <div class="session-name">${studentName} <span class="badge-status badge-pending ms-2" style="font-size:.65rem;">Upcoming</span></div>
+      <div class="session-sub">${topic}</div>
+      <div class="session-meta">
+        <span class="session-time"><i class="fas fa-clock"></i> ${timeStr} · ${dur}</span>
+        <span class="platform-badge ${platBadgeClass}">${platLabel}</span>
+      </div>
+    </div>
+    <div class="session-actions">
+      <button class="btn-outline-gold btn-sm-gold" onclick="copyLink(this)"><i class="fas fa-copy"></i> Link</button>
+      <button class="btn-reject" onclick="cancelSession(this)" style="font-size:.75rem;padding:.3rem .8rem;">Cancel</button>
+    </div>`;
+
+  document.getElementById('sessionList').prepend(card);
+  this.reset();
+  toggleScheduleForm();
+  showToast('Session scheduled successfully!');
+});
+
+// Cancel session
+function cancelSession(btn) {
+  const card = btn.closest('.session-card');
+  card.dataset.status = 'cancelled';
+  card.style.opacity = '.55';
+  btn.closest('.session-actions').innerHTML = '<span style="font-size:.78rem;color:var(--text-muted);">Cancelled</span>';
+  const badge = card.querySelector('.badge-status');
+  if (badge) { badge.className = 'badge-status badge-rejected ms-2'; badge.textContent = 'Cancelled'; }
+  showToast('Session cancelled.');
+}
+
+// Filter sessions
+function filterSessions(type, btn) {
+  document.querySelectorAll('#sessionFilter .dash-tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  let visible = 0;
+  document.querySelectorAll('.session-card').forEach(c => {
+    const show = type === 'all' || c.dataset.status === type;
+    c.style.display = show ? 'flex' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('noSessionsMsg').style.display = visible === 0 ? 'block' : 'none';
+}
+
+// Copy meeting link (simulate)
+function copyLink(btn) {
+  navigator.clipboard?.writeText('https://meet.google.com/demo-link').catch(() => {});
+  showToast('Meeting link copied to clipboard!');
+}
+
+// Toast
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 3000);
+}
+
+// Mobile sidebar
+function toggleMobileSidebar() {
+  document.getElementById('tSidebar').classList.toggle('open');
+}
+// Set min date for session scheduling
+const dateInput = document.getElementById('sessionDate');
+if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
+</script>
+
+<style>
+.btn-approve { padding:.3rem .9rem;font-size:.76rem;font-weight:700;background:rgba(22,163,74,.12);color:var(--success);border:1px solid rgba(22,163,74,.3);border-radius:var(--radius-sm);cursor:pointer;transition:var(--transition); }
+.btn-reject  { padding:.3rem .9rem;font-size:.76rem;font-weight:700;background:rgba(220,38,38,.1);color:var(--danger);border:1px solid rgba(220,38,38,.25);border-radius:var(--radius-sm);cursor:pointer;transition:var(--transition); }
+.btn-reject:hover { background:rgba(220,38,38,.2); }
+.admin-card  { background:var(--surface);border:1px solid var(--border-c);border-radius:var(--radius-md);margin-bottom:1.5rem; }
+</style>
+</body>
+</html>

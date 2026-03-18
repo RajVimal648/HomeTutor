@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Payment — HomeTutor</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="navbar-premium">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a href="index.html" class="navbar-brand-premium">HOME<span>TUTOR</span></a>
+    <div class="d-flex align-items-center gap-3">
+      <a href="teacher-dashboard.html" class="nav-link-premium">Dashboard</a>
+      <a href="teacher-login.html" class="btn-outline-gold btn-sm-gold">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-banner">
+  <div class="container page-banner-content">
+    <div class="breadcrumb-nav"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><a href="teacher-register.html">Register</a><i class="fas fa-chevron-right"></i><span>Payment</span></div>
+    <span class="section-label">Teacher Module — Step 3 of 3</span>
+    <h1>Complete Registration Payment</h1>
+    <p>One-time fee. No renewals, no hidden charges.</p>
+    <div class="steps-bar mt-4">
+      <div class="step-item"><div class="step-circle done"><i class="fas fa-check" style="font-size:.7rem;"></i></div><div class="step-label ms-2">Register</div></div>
+      <div class="step-connector done"></div>
+      <div class="step-item"><div class="step-circle done"><i class="fas fa-check" style="font-size:.7rem;"></i></div><div class="step-label ms-2">Profile</div></div>
+      <div class="step-connector done"></div>
+      <div class="step-item"><div class="step-circle active">3</div><div class="step-label ms-2">Payment</div></div>
+    </div>
+  </div>
+</div>
+
+<section style="padding:3.5rem 0;">
+  <div class="container">
+    <div class="row g-5 align-items-start justify-content-center">
+
+      <!-- PAYMENT FORM -->
+      <div class="col-lg-6">
+        <div class="form-section">
+          <h2 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:.3rem;">Pay Registration Fee</h2>
+          <p style="font-size:.86rem;color:var(--text-muted);margin-bottom:1.5rem;">After payment, enter your transaction ID below for admin verification.</p>
+
+          <!-- UPI Box -->
+          <div class="upi-box mb-4">
+            <div style="font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:.3rem;">Registration Fee</div>
+            <div class="upi-amount">₹499</div>
+            <div style="margin-top:.8rem;font-size:.85rem;color:var(--text-muted);">Pay via UPI to:</div>
+            <div class="upi-id">admin@hometutor.in</div>
+            <div style="margin-top:1rem;display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;">
+              <span style="background:var(--surface);border:1px solid var(--border-c);border-radius:4px;padding:.3rem .8rem;font-size:.78rem;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:.4rem;"><i class="fas fa-mobile-alt" style="color:var(--gold);"></i> Google Pay</span>
+              <span style="background:var(--surface);border:1px solid var(--border-c);border-radius:4px;padding:.3rem .8rem;font-size:.78rem;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:.4rem;"><i class="fas fa-mobile-alt" style="color:var(--gold);"></i> PhonePe</span>
+              <span style="background:var(--surface);border:1px solid var(--border-c);border-radius:4px;padding:.3rem .8rem;font-size:.78rem;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:.4rem;"><i class="fas fa-mobile-alt" style="color:var(--gold);"></i> Paytm</span>
+              <span style="background:var(--surface);border:1px solid var(--border-c);border-radius:4px;padding:.3rem .8rem;font-size:.78rem;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:.4rem;"><i class="fas fa-mobile-alt" style="color:var(--gold);"></i> BHIM UPI</span>
+            </div>
+          </div>
+
+          <form id="paymentForm" novalidate>
+            <div class="d-flex flex-column gap-3">
+              <div>
+                <label class="form-label-premium">UPI Transaction ID *</label>
+                <input type="text" class="form-control-premium" id="txnId" placeholder="e.g. UPI4829103765" required />
+                <div style="font-size:.74rem;color:var(--text-muted);margin-top:.3rem;">You can find this in your UPI app's transaction history.</div>
+              </div>
+              <div>
+                <label class="form-label-premium">Payment Screenshot (optional)</label>
+                <div style="background:var(--input-bg);border:2px dashed rgba(0,0,0,.1);border-radius:var(--radius-sm);padding:1.5rem;text-align:center;cursor:pointer;" onclick="document.getElementById('screenshotInput').click();">
+                  <i class="fas fa-cloud-upload-alt" style="font-size:1.5rem;color:var(--text-muted);"></i>
+                  <div style="font-size:.82rem;color:var(--text-muted);margin-top:.4rem;">Click to upload screenshot <br><span style="font-size:.72rem;">PNG, JPG up to 5MB</span></div>
+                  <input type="file" id="screenshotInput" accept="image/*" style="display:none;" />
+                </div>
+              </div>
+              <div>
+                <label class="form-label-premium">Payment Date *</label>
+                <input type="date" class="form-control-premium" id="payDate" required />
+              </div>
+
+              <div id="payError" class="alert-premium alert-danger" style="display:none;">
+                <i class="fas fa-exclamation-circle me-2"></i>Please enter a valid transaction ID.
+              </div>
+
+              <button type="submit" class="btn-gold">
+                <i class="fas fa-check-circle"></i> Submit Payment for Verification
+              </button>
+              <p style="font-size:.76rem;color:var(--text-muted);text-align:center;margin:0;">Admin will verify your payment within 4–6 hours and activate your profile.</p>
+            </div>
+          </form>
+
+          <!-- Success -->
+          <div id="paySuccess" style="display:none;margin-top:1.5rem;">
+            <div style="background:rgba(22,163,74,.06);border:1px solid rgba(22,163,74,.2);border-radius:var(--radius-md);padding:2rem;text-align:center;">
+              <div style="width:60px;height:60px;border-radius:50%;background:rgba(22,163,74,.1);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;"><i class="fas fa-check" style="font-size:1.6rem;color:var(--success);"></i></div>
+              <h4 style="font-family:var(--font-display);font-size:1.4rem;margin-bottom:.4rem;">Payment Submitted!</h4>
+              <p style="font-size:.86rem;color:var(--text-muted);">Our admin will verify your transaction and activate your account within 4–6 hours.</p>
+              <a href="teacher-dashboard.html" class="btn-gold mt-2"><i class="fas fa-th-large"></i> Go to Dashboard</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDE -->
+      <div class="col-lg-4">
+        <div class="card-premium mb-4">
+          <h4 style="font-size:.9rem;font-weight:700;color:var(--gold-dim);text-transform:uppercase;letter-spacing:.5px;margin-bottom:1rem;">What ₹499 Includes</h4>
+          <div class="d-flex flex-column gap-2">
+            <div style="font-size:.84rem;display:flex;gap:.6rem;align-items:center;"><i class="fas fa-check-circle" style="color:var(--success);flex-shrink:0;"></i> Profile listed on HomeTutor</div>
+            <div style="font-size:.84rem;display:flex;gap:.6rem;align-items:center;"><i class="fas fa-check-circle" style="color:var(--success);flex-shrink:0;"></i> Admin background verification</div>
+            <div style="font-size:.84rem;display:flex;gap:.6rem;align-items:center;"><i class="fas fa-check-circle" style="color:var(--success);flex-shrink:0;"></i> Student assignment by admin</div>
+            <div style="font-size:.84rem;display:flex;gap:.6rem;align-items:center;"><i class="fas fa-check-circle" style="color:var(--success);flex-shrink:0;"></i> Dashboard access &amp; session scheduling</div>
+            <div style="font-size:.84rem;display:flex;gap:.6rem;align-items:center;"><i class="fas fa-check-circle" style="color:var(--success);flex-shrink:0;"></i> Priority support from admin team</div>
+          </div>
+        </div>
+        <div style="background:var(--surface-alt);border:1px solid var(--border-c);border-radius:var(--radius-md);padding:1.2rem;">
+          <div style="font-size:.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--navy-light);margin-bottom:.6rem;">Need Help?</div>
+          <div style="font-size:.83rem;color:var(--text-muted);">If you face any issue with payment, contact us:</div>
+          <div style="font-size:.86rem;color:var(--navy);font-weight:600;margin-top:.4rem;"><i class="fas fa-phone me-1" style="color:var(--gold);"></i>+91 99000 11122</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" style="padding:2rem 0;">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div class="footer-brand" style="font-size:1.3rem;">HOME<span>TUTOR</span></div>
+    <div style="font-size:.8rem;color:rgba(255,255,255,.35);">© 2025 HomeTutor Platform.</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Set today's date as default
+document.getElementById('payDate').valueAsDate = new Date();
+
+document.getElementById('paymentForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const txn = document.getElementById('txnId').value.trim();
+  if (!txn) { document.getElementById('payError').style.display = 'block'; return; }
+  document.getElementById('payError').style.display = 'none';
+  this.style.display = 'none';
+  document.getElementById('paySuccess').style.display = 'block';
+});
+</script>
+</body>
+</html>
